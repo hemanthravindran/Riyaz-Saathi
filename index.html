@@ -162,7 +162,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
       <div class="tempo"><button class="rbtn" id="bpmDn" aria-label="Slower"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10"/></svg></button><div class="big"><b id="bpmV">120</b><span id="laya">BPM · Madhya</span></div><button class="rbtn" id="bpmUp" aria-label="Faster"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M8 3v10"/></svg></button></div>
       <input type="range" id="bpm" min="10" max="500" step="1" aria-label="Tempo in BPM">
       <button class="wide" id="tap">Tap tempo</button>
-      <div class="frow"><div><b>Slow-tempo fillers</b><small>Adds light strokes between the beats below 60 BPM</small></div><button class="sw" role="switch" id="sw-fill" aria-label="Slow-tempo fillers"></button></div>
+      <div class="frow"><div><b>Slow-tempo fillers</b><small>Adds light strokes between the beats below 80 BPM</small></div><button class="sw" role="switch" id="sw-fill" aria-label="Slow-tempo fillers"></button></div>
       <div class="lbl">Theka</div><div id="theka"></div>
       <p class="note">Tabla recordings from <a href="https://github.com/oormicreations/naad" target="_blank" rel="noopener" style="color:inherit">Naad</a> by Oormi Creations, MIT License.</p>
     </section>
@@ -362,7 +362,7 @@ function renderTanpura(tk){
 function ready(){loadSamples();loadTanpuraSample();if(!readyP)readyP=Promise.all([renderTanpura('tanpura'),renderTanpura('tanpura2'),renderTabla(),renderManjira()]);return readyP}
 const rts={};function retune(which){if(!ctx)return;retuneLoops();clearTimeout(rts[which]);rts[which]=setTimeout(()=>{if(which=='all'){TP.forEach(renderTanpura);renderTabla()}else if(which=='tp')TP.forEach(renderTanpura);else renderTanpura(which)},150)}
 
-/* Slow tempo (<60 BPM): light extra strokes between the beats. Per taal, per beat: [position in beat, bol] */
+/* Slow tempo (<80 BPM): light extra strokes between the beats. Per taal, per beat: [position in beat, bol] */
 const E=(...a)=>a.map(([q,b])=>[q,b]);
 const FILL={
  ektaal:[E([.75,'Te'],[.875,'Te']),0,E([.75,'Ge'],[.875,'Ge']),0,0,E([.5,'Na'],[.75,'Na'],[.875,'Na']),0,0,E([.75,'Ge'],[.875,'Ge']),0,E([.75,'Te'],[.875,'Te']),E([.5,'Dha'],[.75,'Dha'],[.875,'Dha'])],
@@ -405,7 +405,7 @@ function tick(){
     if(pendingTaal){beatIdx=0;pendingTaal=false}
     const T=taal(),i=beatIdx%T.beats,d=60/S.tabla.bpm,vel=i==0?1:T.markAt[i]!=null?.9:.8;
     if(S.tabla.on&&(SMP||TBL))playBol(T.theka[i],nextBeat,d,vel);
-    {const F=FILL[T.id];if(S.tabla.on&&(SMP||TBL)&&S.tabla.bpm<60&&S.tabla.fill&&F&&F[i])F[i].forEach(([q,b])=>playBol(b,nextBeat+q*d,d,vel*.62))}
+    {const F=FILL[T.id];if(S.tabla.on&&(SMP||TBL)&&S.tabla.bpm<80&&S.tabla.fill&&F&&F[i])F[i].forEach(([q,b])=>playBol(b,nextBeat+q*d,d,vel*.62))}
     if(S.manjira.on&&MJ)playManjira(T,i,nextBeat,d);
     bq.push({t:nextBeat,i,id:T.id});nextBeat+=d;beatIdx=(i+1)%T.beats;
   }
