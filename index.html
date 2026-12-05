@@ -24,15 +24,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#000}
 .panel{background:var(--bg);border-radius:0 0 32px 32px;padding:calc(31px + env(safe-area-inset-top)) 0 28px}
-.kc{display:flex;align-items:center;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0;overscroll-behavior-x:contain;cursor:grab;user-select:none;-webkit-user-select:none}
+.kc{--g:10px;--kw:calc((100% - 2*var(--g))/3);display:flex;align-items:center;gap:var(--g);margin:0 12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0;overscroll-behavior-x:contain;cursor:grab;user-select:none;-webkit-user-select:none}
 .kc::-webkit-scrollbar{display:none}
 .kc.drag{scroll-snap-type:none;cursor:grabbing}.kc.drag .ki{pointer-events:none}
-.kc .pad{flex:none;width:calc(50% - 32px)}
-.ki{flex:none;width:48px;height:48px;scroll-snap-align:center;border-radius:12px;border:0;background:rgba(255,255,255,.4);color:var(--ink);padding:0;display:grid;place-items:center;font:600 14px/1 Hind,sans-serif}
+.kc .pad{flex:none;width:calc(50% - var(--kw)/2 - var(--g))}
+.ki{flex:none;width:var(--kw);height:52px;scroll-snap-align:center;border-radius:12px;border:0;background:rgba(255,255,255,.4);color:var(--ink);padding:0;display:grid;place-items:center;font:600 18px/1 Hind,sans-serif}
 .ki b{font:inherit;display:flex;align-items:flex-start}
-.ki sup{font:500 9px/1 Hind,sans-serif;margin:0 0 0 1px;opacity:.7}
-.ki.on{width:64px;height:56px;background:#000;color:#fff;font:700 20px/1 Hind,sans-serif}
-.ki.on sup{font-size:11px;opacity:.8}
+.ki sup{font:500 11px/1 Hind,sans-serif;margin:0 0 0 2px;opacity:.7}
+.ki.on{height:64px;background:#000;color:#fff;font:700 26px/1 Hind,sans-serif}
+.ki.on sup{font-size:13px;opacity:.8}
 .rbtn:active,.chip:active{transform:scale(.97)}
 .kinfo{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:16px}
 .kinfo b{font:400 34px/1 'Rozha One',serif}
@@ -524,11 +524,11 @@ function setSemi(v){v=Math.max(0,Math.min(35,v));if(v==S.semi)return;S.semi=v;re
 function setBpm(v){S.tabla.bpm=Math.max(10,Math.min(500,Math.round(v)));renderTaal();save()}
 
 const kc=$('kc');
-kc.innerHTML='<div class="pad"></div>'+Array.from({length:36},(_,i)=>`<button class="ki" role="option" data-semi="${i}" tabindex="-1" aria-label="${NOTES[i%12]}${2+Math.floor(i/12)}, ${HARM[i%12]}"><b>${sh(NOTES[i%12])}<sup>${2+Math.floor(i/12)}</sup></b></button>`).join('')+'<div class="pad"></div>';
+kc.innerHTML='<div class="pad"></div>'+Array.from({length:12},(_,i)=>`<button class="ki" role="option" data-semi="${i}" tabindex="-1" aria-label="${NOTES[i]}, ${HARM[i]}"><b>${sh(NOTES[i])}<sup></sup></b></button>`).join('')+'<div class="pad"></div>';
 const kis=[...kc.querySelectorAll('.ki')];
-function centerKey(smooth){const el=kis[S.semi];kc.scrollTo({left:el.offsetLeft-(kc.clientWidth-el.offsetWidth)/2,behavior:smooth?'smooth':'auto'})}
-function markKey(){kis.forEach((e,i)=>{e.classList.toggle('on',i==S.semi);e.setAttribute('aria-selected',i==S.semi)});kc.setAttribute('aria-activedescendant','');if(!drag)centerKey(false)}
-let kst;kc.addEventListener('scroll',()=>{clearTimeout(kst);kst=setTimeout(()=>{const c=kc.scrollLeft+kc.clientWidth/2;let best=0,bd=1e9;kis.forEach((e,i)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;best=i}});if(best!==S.semi)setSemi(best)},140)},{passive:true});
+function centerKey(smooth){const el=kis[S.semi%12];kc.scrollTo({left:el.offsetLeft-(kc.clientWidth-el.offsetWidth)/2,behavior:smooth?'smooth':'auto'})}
+function markKey(){const n=S.semi%12,o=2+Math.floor(S.semi/12);kis.forEach((e,i)=>{e.classList.toggle('on',i==n);e.setAttribute('aria-selected',i==n);e.querySelector('sup').textContent=i==n?o:''});kc.setAttribute('aria-activedescendant','');if(!drag)centerKey(false)}
+let kst;kc.addEventListener('scroll',()=>{clearTimeout(kst);kst=setTimeout(()=>{const c=kc.scrollLeft+kc.clientWidth/2;let best=0,bd=1e9;kis.forEach((e,i)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;best=i}});if(best!==S.semi%12)setSemi(Math.floor(S.semi/12)*12+best)},140)},{passive:true});
 let drag=null,noClick=false;
 const nearestKey=extra=>{const c=kc.scrollLeft+kc.clientWidth/2+(extra||0);let best=0,bd=1e9;kis.forEach((e,i)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;best=i}});return best};
 kc.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return;drag={x:e.clientX,sl:kc.scrollLeft,moved:false,id:e.pointerId,lx:e.clientX,lt:performance.now(),v:0}});
@@ -537,11 +537,11 @@ kc.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;
   if(drag.moved){const t=performance.now();drag.v=0.7*drag.v+0.3*((e.clientX-drag.lx)/Math.max(1,t-drag.lt));drag.lx=e.clientX;drag.lt=t;kc.scrollLeft=drag.sl-dx;e.preventDefault()}});
 const endDrag=()=>{if(!drag)return;const d=drag;drag=null;if(!d.moved)return;
   kc.classList.remove('drag');noClick=true;setTimeout(()=>{noClick=false},0);
-  const i=nearestKey(-d.v*180);if(i!==S.semi)setSemi(i);centerKey(true)};
+  const i=nearestKey(-d.v*180);if(i!==S.semi%12)setSemi(Math.floor(S.semi/12)*12+i);centerKey(true)};
 kc.addEventListener('pointerup',endDrag);kc.addEventListener('pointercancel',endDrag);kc.addEventListener('lostpointercapture',endDrag);
 kc.addEventListener('dragstart',e=>e.preventDefault());
-kc.addEventListener('click',e=>{if(noClick)return;const b=e.target.closest('.ki');if(!b)return;const i=+b.dataset.semi;if(i===S.semi)openSheet('key',b);else{setSemi(i);centerKey(true)}});
-kc.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();setSemi(S.semi+(e.key=='ArrowRight'?1:-1));centerKey(true)}});
+kc.addEventListener('click',e=>{if(noClick)return;const b=e.target.closest('.ki');if(!b)return;const i=+b.dataset.semi;if(i===S.semi%12)openSheet('key',b);else{setSemi(Math.floor(S.semi/12)*12+i);centerKey(true)}});
+kc.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();setSemi(Math.floor(S.semi/12)*12+Math.max(0,Math.min(11,S.semi%12+(e.key=='ArrowRight'?1:-1))));centerKey(true)}});
 new ResizeObserver(()=>centerKey(false)).observe(kc);
 $('bpm2').oninput=e=>setBpm(+e.target.value);
 $('play').onclick=togglePlay;
