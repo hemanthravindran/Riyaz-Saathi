@@ -71,9 +71,9 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .xm{justify-self:end;font:700 16px/1 Hind,sans-serif;color:#fff;opacity:.3;transition:opacity .12s}
 .xm.on{opacity:1}
 .bols{overflow:hidden;margin:0 -21px}
-.btrack{display:flex;gap:2px;width:max-content;will-change:transform}
-.bol{flex:none;padding:5px 9px;border-radius:6px;background:rgba(254,215,175,.2);font:500 12px/1.3 Hind,sans-serif;color:#fff;white-space:nowrap}
-.bol.vs{margin-left:6px}
+.btrack{position:relative;display:flex;gap:14px;width:max-content;will-change:transform}
+.cyc{display:flex;gap:0;border-radius:6px;overflow:hidden}
+.bol{flex:none;padding:5px 9px;background:rgba(254,215,175,.2);font:500 12px/1.3 Hind,sans-serif;color:#fff;white-space:nowrap}
 .bol.cur{background:rgba(255,248,238,.4);font-weight:700}
 .play{width:100%;height:48px;flex:none;border-radius:14px;border:0;background:var(--acc);color:#fff8ee;display:grid;place-items:center}
 .play[aria-busy=true]{opacity:.6}
@@ -489,8 +489,8 @@ let curB=-1,pillEls=[],snapT=0,curIdx=0;
 const beatDur=()=>Math.min(.12,60/S.tabla.bpm*.4);
 function buildBols(){
   const T=taal(),tr=$('btrack');if(tr.dataset.t===T.id)return;tr.dataset.t=T.id;
-  let h='';for(let c=0;c<3;c++)for(let i=0;i<T.beats;i++)h+=`<span class="bol${T.markAt[i]!=null?' vs':''}">${T.theka[i].split(' ').join('')}</span>`;
-  tr.innerHTML=h;pillEls=[...tr.children];curB=-1;clearTimeout(snapT);snapT=0;showBeat(-1);
+  let h='';for(let c=0;c<3;c++){h+='<div class="cyc">';for(let i=0;i<T.beats;i++)h+=`<span class="bol">${T.theka[i].split(' ').join('')}</span>`;h+='</div>'}
+  tr.innerHTML=h;pillEls=[...tr.querySelectorAll('.bol')];curB=-1;clearTimeout(snapT);snapT=0;showBeat(-1);
 }
 /* the lit bol is always centred: the strip holds three copies of the cycle and slides under the middle */
 function centerOn(idx,anim){
