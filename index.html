@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .kinfo b{font:400 34px/1 'Rozha One',serif}
 .kinfo span{font:600 12px/1 Hind,sans-serif}
 .fine{display:flex;align-items:center;gap:12px;padding:0 12px;margin-top:6px}
-.fine button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:#ffeddb;font-size:24px;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.fine button{display:flex;align-items:center;justify-content:center;padding:0;width:44px;height:44px;flex:none;border-radius:50%;border:0;background:#ffeddb;font-size:24px;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .cards{display:flex;flex-direction:column;gap:12px;padding:30px 12px 0}
 .row{display:grid;grid-template-columns:84px minmax(0,1fr) 43px;align-items:center;gap:16px;padding:0 12px;min-height:53px;border-radius:8px;background:var(--card)}
 .row.off{background:var(--row)}
@@ -119,9 +119,9 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
     <div class="kc" id="kc" role="listbox" aria-label="Key, swipe to change" tabindex="0"></div>
     <div class="kinfo" aria-live="polite"><b id="kBpm">120</b> <span>BPM</span></div>
     <div class="fine">
-      <button id="kBpmDn" aria-label="Slower">−</button>
+      <button id="kBpmDn" aria-label="Slower"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10"/></svg></button>
       <input type="range" id="bpm2" min="10" max="500" step="1" aria-label="Tempo in BPM">
-      <button id="kBpmUp" aria-label="Faster">+</button>
+      <button id="kBpmUp" aria-label="Faster"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M8 3v10"/></svg></button>
     </div>
     <section class="cards" aria-label="Instruments">
     <div class="row" data-i="tabla"><button class="nm" data-open="tabla"><b>Tabla<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></b><small id="sum-tabla"></small></button><input type="range" id="vol-tabla" min="0" max="100" aria-label="Tabla volume"><button class="sw" role="switch" id="sw-tabla" aria-label="Tabla on"></button></div>
@@ -161,7 +161,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
     <section data-s="tabla">
       <div class="lbl">Taal</div><div class="chips" id="taalChips"></div>
       <div class="lbl">Tempo</div>
-      <div class="tempo"><button class="rbtn" id="bpmDn" aria-label="Slower">−</button><div class="big"><b id="bpmV">120</b><span id="laya">BPM · Madhya</span></div><button class="rbtn" id="bpmUp" aria-label="Faster">+</button></div>
+      <div class="tempo"><button class="rbtn" id="bpmDn" aria-label="Slower"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10"/></svg></button><div class="big"><b id="bpmV">120</b><span id="laya">BPM · Madhya</span></div><button class="rbtn" id="bpmUp" aria-label="Faster"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M8 3v10"/></svg></button></div>
       <input type="range" id="bpm" min="10" max="500" step="1" aria-label="Tempo in BPM">
       <button class="wide" id="tap">Tap tempo</button>
       <div class="lbl">Theka</div><div id="theka"></div>
