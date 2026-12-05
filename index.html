@@ -243,7 +243,7 @@ const DEF={semi:13,cents:0,master:80,tanpura:{on:true,vol:70,first:'pa',gap:1.25
 let S=JSON.parse(JSON.stringify(DEF));
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v){S={...DEF,...v,tanpura:{...DEF.tanpura,...v.tanpura},tanpura2:{...DEF.tanpura2,...v.tanpura2},tabla:{...DEF.tabla,...v.tabla},manjira:{...DEF.manjira,...v.manjira}}}}catch(e){}
 if(!TAALS.some(t=>t.id==S.tabla.taal))S.tabla.taal='teentaal';
-const TONES={recorded:{n:'Recorded',d:'your tanpura'},string:{n:'Jawari',d:'synthesized'},classic:{n:'Smooth',d:'synthesized'}};
+const TONES={recorded:{n:'Natural',d:'your tanpura'},string:{n:'Jawari',d:'synthesized'},classic:{n:'Smooth',d:'synthesized'}};
 const TP=['tanpura','tanpura2'],INST=['tanpura','tanpura2','tabla','manjira'];
 TP.forEach(k=>{if(!FIRST[S[k].first])S[k].first='pa';if(![-1,0,1].includes(S[k].oct))S[k].oct=0;if(!TONES[S[k].tone]||!(S.v>=2))S[k].tone='recorded'});S.v=2;
 if(!PATS[S.manjira.pattern])S.manjira.pattern='chingchak';
@@ -482,7 +482,7 @@ function renderTaal(){
 }
 function renderRows(){
   const T=taal();
-  TP.forEach(k=>{$('sum-'+k).textContent=(S[k].tone=='recorded'?'Recorded':FIRST[S[k].first].n+' · '+spdName(S[k].gap))+(S[k].oct?' · '+OCTN[S[k].oct].toLowerCase():'')});
+  TP.forEach(k=>{$('sum-'+k).textContent=(S[k].tone=='recorded'?'Natural':FIRST[S[k].first].n+' · '+spdName(S[k].gap))+(S[k].oct?' · '+OCTN[S[k].oct].toLowerCase():'')});
   $('sum-tabla').textContent=T.name+' · '+S.tabla.bpm;
   $('sum-manjira').textContent=PATS[S.manjira.pattern];
   $('patChips').innerHTML=Object.entries(PATS).map(([k,v])=>`<button class="chip" data-pat="${k}" aria-pressed="${k==S.manjira.pattern}">${v}</button>`).join('');
