@@ -359,8 +359,14 @@ function renderTanpura(tk){
 function ready(){loadSamples();loadTanpuraSample();if(!readyP)readyP=Promise.all([renderTanpura('tanpura'),renderTanpura('tanpura2'),renderTabla(),renderManjira()]);return readyP}
 const rts={};function retune(which){if(!ctx)return;retuneLoops();clearTimeout(rts[which]);rts[which]=setTimeout(()=>{if(which=='all'){TP.forEach(renderTanpura);renderTabla()}else if(which=='tp')TP.forEach(renderTanpura);else renderTanpura(which)},150)}
 
-/* Ektaal at slow tempo: extra light strokes between the beats (position in beat, bol) */
-const EKFILL=[[[.75,'Te'],[.875,'Te']],0,[[.75,'Ge'],[.875,'Ge']],0,0,[[.5,'Na'],[.75,'Na'],[.875,'Na']],0,0,[[.75,'Ge'],[.875,'Ge']],0,[[.75,'Te'],[.875,'Te']],[[.5,'Dha'],[.75,'Dha'],[.875,'Dha']]];
+/* Slow tempo (<60 BPM): light extra strokes between the beats. Per taal, per beat: [position in beat, bol] */
+const E=(...a)=>a.map(([q,b])=>[q,b]);
+const FILL={
+ ektaal:[E([.75,'Te'],[.875,'Te']),0,E([.75,'Ge'],[.875,'Ge']),0,0,E([.5,'Na'],[.75,'Na'],[.875,'Na']),0,0,E([.75,'Ge'],[.875,'Ge']),0,E([.75,'Te'],[.875,'Te']),E([.5,'Dha'],[.75,'Dha'],[.875,'Dha'])],
+ teentaal:[0,0,E([.5,'Dhin']),E([.5,'Ti']),0,E([.5,'Na']),E([.5,'Dhin']),E([.5,'Ti']),0,0,E([.5,'Tin']),E([.5,'Ti']),E([.5,'Ta']),E([.5,'Na']),E([.5,'Dhin']),E([.5,'Ti'])],
+ jhaptaal:[0,E([.5,'Na']),0,0,E([.5,'Na']),0,E([.5,'Na']),0,0,E([.5,'Na'])],
+ rupak:[0,0,0,0,E([.5,'Na']),0,E([.5,'Na'])]
+};
 function playBol(str,t,d,vel){
   const ps=str.split(' '),sd=d/ps.length;
   ps.forEach((p,j)=>{const ks=BOL[p.toLowerCase()]||[],v=vel*(j?.78:1)*(.94+Math.random()*.12);
@@ -396,7 +402,7 @@ function tick(){
     if(pendingTaal){beatIdx=0;pendingTaal=false}
     const T=taal(),i=beatIdx%T.beats,d=60/S.tabla.bpm,vel=i==0?1:T.markAt[i]!=null?.9:.8;
     if(S.tabla.on&&(SMP||TBL))playBol(T.theka[i],nextBeat,d,vel);
-    if(S.tabla.on&&(SMP||TBL)&&T.id=='ektaal'&&S.tabla.bpm<60&&EKFILL[i])EKFILL[i].forEach(([q,b])=>playBol(b,nextBeat+q*d,d,vel*.62));
+    {const F=FILL[T.id];if(S.tabla.on&&(SMP||TBL)&&S.tabla.bpm<60&&F&&F[i])F[i].forEach(([q,b])=>playBol(b,nextBeat+q*d,d,vel*.62))}
     if(S.manjira.on&&MJ)playManjira(T,i,nextBeat,d);
     bq.push({t:nextBeat,i,id:T.id});nextBeat+=d;beatIdx=(i+1)%T.beats;
   }
