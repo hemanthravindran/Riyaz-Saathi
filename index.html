@@ -98,6 +98,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .big b{display:block;font:46px/1 'Rozha One',serif}
 .big span{font-size:14px;color:var(--soft)}
 .rbtn{width:60px;height:60px;flex:none;border-radius:18px;border:1.5px solid var(--line);background:var(--row);font-size:28px;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.frow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--row)}
+.frow b{display:block;font-weight:600;font-size:15px}.frow small{display:block;margin-top:2px;font-size:12px;color:var(--soft)}
 .wide{width:100%;min-height:52px;margin-top:8px;border-radius:14px;border:1.5px solid var(--line);background:var(--row);font-weight:500}
 .vib{display:flex;gap:6px;margin-bottom:6px}
 .vib em{width:26px;flex:none;display:grid;place-items:center;font-style:normal;font-weight:600;color:var(--acc)}
@@ -160,6 +162,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
       <div class="tempo"><button class="rbtn" id="bpmDn" aria-label="Slower"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10"/></svg></button><div class="big"><b id="bpmV">120</b><span id="laya">BPM · Madhya</span></div><button class="rbtn" id="bpmUp" aria-label="Faster"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M8 3v10"/></svg></button></div>
       <input type="range" id="bpm" min="10" max="500" step="1" aria-label="Tempo in BPM">
       <button class="wide" id="tap">Tap tempo</button>
+      <div class="frow"><div><b>Slow-tempo fillers</b><small>Adds light strokes between the beats below 60 BPM</small></div><button class="sw" role="switch" id="sw-fill" aria-label="Slow-tempo fillers"></button></div>
       <div class="lbl">Theka</div><div id="theka"></div>
       <p class="note">Tabla recordings from <a href="https://github.com/oormicreations/naad" target="_blank" rel="noopener" style="color:inherit">Naad</a> by Oormi Creations, MIT License.</p>
     </section>
@@ -235,7 +238,7 @@ const BOL={dha:['na','ge'],dhin:['tin','ge'],dhi:['tin','ge'],na:['na'],ta:['na'
 const DAYAN={na:1,tin:1,tun:1,te:1,ra:1};
 const KEY='riyaz-saathi-v1';
 const LAB={b:44,s:100,a:90};
-const DEF={semi:13,cents:0,master:80,tanpura:{on:true,vol:70,first:'pa',gap:1.25,oct:0,tone:'recorded'},tanpura2:{on:false,vol:55,first:'ma',gap:1.45,oct:0,tone:'recorded'},tabla:{on:true,vol:75,taal:'teentaal',bpm:120},manjira:{on:true,vol:45,pattern:'chingchak'}};
+const DEF={semi:13,cents:0,master:80,tanpura:{on:true,vol:70,first:'pa',gap:1.25,oct:0,tone:'recorded'},tanpura2:{on:false,vol:55,first:'ma',gap:1.45,oct:0,tone:'recorded'},tabla:{on:true,vol:75,taal:'teentaal',bpm:120,fill:true},manjira:{on:true,vol:45,pattern:'chingchak'}};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v){S={...DEF,...v,tanpura:{...DEF.tanpura,...v.tanpura},tanpura2:{...DEF.tanpura2,...v.tanpura2},tabla:{...DEF.tabla,...v.tabla},manjira:{...DEF.manjira,...v.manjira}}}}catch(e){}
 if(!TAALS.some(t=>t.id==S.tabla.taal))S.tabla.taal='teentaal';
@@ -402,7 +405,7 @@ function tick(){
     if(pendingTaal){beatIdx=0;pendingTaal=false}
     const T=taal(),i=beatIdx%T.beats,d=60/S.tabla.bpm,vel=i==0?1:T.markAt[i]!=null?.9:.8;
     if(S.tabla.on&&(SMP||TBL))playBol(T.theka[i],nextBeat,d,vel);
-    {const F=FILL[T.id];if(S.tabla.on&&(SMP||TBL)&&S.tabla.bpm<60&&F&&F[i])F[i].forEach(([q,b])=>playBol(b,nextBeat+q*d,d,vel*.62))}
+    {const F=FILL[T.id];if(S.tabla.on&&(SMP||TBL)&&S.tabla.bpm<60&&S.tabla.fill&&F&&F[i])F[i].forEach(([q,b])=>playBol(b,nextBeat+q*d,d,vel*.62))}
     if(S.manjira.on&&MJ)playManjira(T,i,nextBeat,d);
     bq.push({t:nextBeat,i,id:T.id});nextBeat+=d;beatIdx=(i+1)%T.beats;
   }
@@ -490,7 +493,7 @@ function renderRows(){
   TP.forEach(k=>{$('sum-'+k).textContent=(S[k].tone=='recorded'?'Natural':FIRST[S[k].first].n+' · '+spdName(S[k].gap))+(S[k].oct?' · '+OCTN[S[k].oct].toLowerCase():'')});
   $('sum-tabla').textContent=T.name+' · '+S.tabla.bpm;
   $('sum-manjira').textContent=PATS[S.manjira.pattern];
-  $('patChips').innerHTML=Object.entries(PATS).map(([k,v])=>`<button class="chip" data-pat="${k}" aria-pressed="${k==S.manjira.pattern}">${v}</button>`).join('');
+  $('sw-fill').setAttribute('aria-checked',!!S.tabla.fill);$('patChips').innerHTML=Object.entries(PATS).map(([k,v])=>`<button class="chip" data-pat="${k}" aria-pressed="${k==S.manjira.pattern}">${v}</button>`).join('');
   for(const k of INST){$('sw-'+k).setAttribute('aria-checked',S[k].on);document.querySelector(`.row[data-i=${k}]`).classList.toggle('off',!S[k].on);const r=$('vol-'+k);r.value=S[k].vol;setP(r)}
 }
 let curB=-1,pillEls=[],snapT=0,curIdx=0;
@@ -575,6 +578,7 @@ const hold=(el,dir)=>{let t1,t2;const end=()=>{clearTimeout(t1);clearInterval(t2
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,end));
   el.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.stopPropagation();setBpm(S.tabla.bpm+dir)}})};
 hold($('bpmUp'),1);hold($('bpmDn'),-1);hold($('kBpmUp'),1);hold($('kBpmDn'),-1);
+$('sw-fill').onclick=()=>{S.tabla.fill=!S.tabla.fill;$('sw-fill').setAttribute('aria-checked',S.tabla.fill);save()};
 let taps=[];$('tap').onclick=()=>{const t=performance.now();if(taps.length&&t-taps[taps.length-1]>2000)taps=[];taps.push(t);if(taps.length>5)taps.shift();
   if(taps.length>1){const avg=(taps[taps.length-1]-taps[0])/(taps.length-1);setBpm(60000/avg)}};
 
