@@ -333,7 +333,7 @@ const recRate=tk=>saFreq()*Math.pow(2,S[tk].oct)/REC_SA*(tk=='tanpura2'?1.0006:1
 function startLoop(tk,t,ti){const s=ctx.createBufferSource(),g=ctx.createGain(),off=ti?TPS.buf.duration/2:0;s.buffer=TPS.buf;s.loop=true;s.playbackRate.value=recRate(tk);
   g.gain.setValueAtTime(0,t);g.gain.setTargetAtTime(TPS.g,t,.15);s.connect(g);g.connect(buses[tk]);s.start(t,off);LOOP[tk]={s,g};active.add(s);s.onended=()=>{active.delete(s);g.disconnect()}}
 function stopLoop(tk){const L=LOOP[tk];if(!L)return;delete LOOP[tk];const t=ctx.currentTime;L.g.gain.setTargetAtTime(0,t,.08);try{L.s.stop(t+.6)}catch(e){}}
-function retuneLoops(){if(!ctx)return;for(const tk in LOOP)LOOP[tk].s.playbackRate.setTargetAtTime(recRate(tk),ctx.currentTime,.05)}
+function retuneLoops(){if(!ctx)return;const t=ctx.currentTime;for(const tk in LOOP){const r=LOOP[tk].s.playbackRate;r.cancelScheduledValues(t);r.setValueAtTime(recRate(tk),t)}}
 function pickV(k){const a=SMP[k];if(a.length<2)return a[0];let i;do{i=Math.floor(Math.random()*a.length)}while(i===lastV[k]);lastV[k]=i;return a[i]}
 let wk=null,wid=0;const wpend={},wlast={};
 function getWorker(){
