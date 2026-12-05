@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Riyaz Saathi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#1d1a17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet practice companion; few words, big thumb-sized controls.
+   IDEA: the riyaz room: two tanpuras' strings framing your Sa, a mixer like iTablaPro.
+   PICTURE: a swipeable strip of key plates framed by tanpura strings that shimmer as each one is plucked.
+   COLOUR and TYPE: saffron-peach ground, rosewood ink, marigold accent; Rozha One + Hind.
+   LAYOUT: phone column: key on top, instrument rows, sticky play bar, bottom sheets for detail. */
+:root{color-scheme:light;--bg:#f8d8b4;--card:#fff8ef;--row:#fdeedd;--ink:#3b1c12;--soft:#87563d;--line:#efd3b5;--acc:#c64f17;--accInk:#fff;--plate:#3b1c12;--plateInk:#ffd27f;--plateSub:#e9c69c;--track:#ebcba7;--scrim:rgba(43,16,6,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1a100b;--card:#2a1911;--row:#23150e;--ink:#f7e6d3;--soft:#c9a284;--line:#3e2a1e;--acc:#f08a37;--accInk:#1a100b;--plate:#0e0805;--plateInk:#ffc56a;--plateSub:#c9a284;--track:#4a3123;--scrim:rgba(0,0,0,.6)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1a100b;--card:#2a1911;--row:#23150e;--ink:#f7e6d3;--soft:#c9a284;--line:#3e2a1e;--acc:#f08a37;--accInk:#1a100b;--plate:#0e0805;--plateInk:#ffc56a;--plateSub:#c9a284;--track:#4a3123;--scrim:rgba(0,0,0,.6)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Hind,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.top{display:flex;align-items:baseline;justify-content:space-between;padding:14px 18px 4px}
+.brand{font:24px/1 'Rozha One',serif;margin:0}
+#status{font-size:13px;color:var(--soft)}
+.key{position:relative;margin:8px 12px 12px;background:transparent;border-radius:26px;padding:16px 14px 12px;overflow:hidden}
+.strings{position:absolute;inset:0;pointer-events:none}
+.strings i{position:absolute;top:0;bottom:0;width:2px;background:var(--line)}
+.strings i:nth-child(1){left:3.5%}.strings i:nth-child(2){left:6.5%}.strings i:nth-child(3){left:9.5%}.strings i:nth-child(4){left:12.5%}.strings i:nth-child(5){right:12.5%}.strings i:nth-child(6){right:9.5%}.strings i:nth-child(7){right:6.5%}.strings i:nth-child(8){right:3.5%}
+.strings i.hit{animation:pluck 1.8s ease-out}
+@keyframes pluck{0%{background:var(--acc);transform:translateX(0)}4%{transform:translateX(2.5px)}8%{transform:translateX(-2.5px)}12%{transform:translateX(2px)}16%{transform:translateX(-2px)}22%{transform:translateX(1.5px)}28%{transform:translateX(-1px)}36%{transform:translateX(.6px)}50%{background:var(--acc);transform:none}100%{background:var(--line)}}
+.klbl{position:relative;text-align:center;font-size:13px;color:var(--soft);margin-bottom:8px}
+.kc{position:relative;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 0;margin:0 -14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);overscroll-behavior-x:contain}
+.kc::-webkit-scrollbar{display:none}
+.kc{cursor:grab;user-select:none;-webkit-user-select:none}.kc.drag{scroll-snap-type:none;cursor:grabbing}.kc.drag .ki{pointer-events:none}
+.kc .pad{flex:none;width:calc(50% - 56px)}
+.ki{flex:none;width:102px;height:96px;scroll-snap-align:center;border-radius:20px;border:1.5px solid var(--line);background:var(--row);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;transition:background .2s,color .2s,transform .2s;transform:scale(.88)}
+.ki b{font:38px/1 'Rozha One',serif;display:flex;align-items:flex-start}
+.ki sup{font:500 14px/1 Hind,sans-serif;margin:4px 0 0 2px}
+.ki .sub{font-size:12px;color:var(--soft)}
+.ki.on{background:var(--plate);color:var(--plateInk);border-color:var(--plate);transform:none}
+.ki.on b{font-size:48px}.ki.on .sub{color:var(--plateSub)}
+.rbtn:active,.rbtn:active,.chip:active{transform:scale(.97)}
+.fine{position:relative;display:flex;align-items:center;gap:8px;margin-top:4px}
+.fine button{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--row);font-size:24px;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.kinfo{position:relative;display:flex;align-items:baseline;justify-content:center;gap:6px;margin-top:12px}
+.kinfo b{font:40px/1 'Rozha One',serif;font-weight:400}
+.kinfo span{font-size:15px;font-weight:500;color:var(--soft)}
+.mix{margin:0 12px;background:var(--card);border-radius:22px;overflow:hidden}
+.row{display:grid;grid-template-columns:108px minmax(0,1fr) 52px;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line);min-height:76px}
+.row.m{border-top:0;background:var(--row)}
+.nm{background:none;border:0;text-align:left;padding:6px 0}
+.nm b{display:flex;align-items:center;gap:2px;font-weight:600;font-size:17px;line-height:1.2}
+.nm small{display:block;color:var(--soft);font-size:13px;line-height:1.25;margin-top:2px}
+.row.off .nm,.row.off input{opacity:.45}
+.hint{text-align:center;font-size:13px;color:var(--soft);margin:10px 16px 16px}
+.hint a{color:inherit}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--acc) var(--p),var(--track) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--track)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--acc)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw{width:52px;height:32px;border-radius:16px;border:0;padding:0;background:var(--track);position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s}
+.sw[aria-checked=true]{background:var(--acc)}.sw[aria-checked=true]::after{transform:translateX(20px)}
+.bar{position:sticky;bottom:0;margin-top:auto;background:var(--card);border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:2}
+.sum{flex:1;background:none;border:0;text-align:left;padding:2px 0}
+.sum b{font-weight:600;font-size:16px}
+.sum span{color:var(--soft);font-size:14px}
+.dots{display:flex;gap:7px;margin-top:8px}
+.dots div{display:flex;gap:3px}
+.dots i{width:100%;height:8px;border-radius:4px;background:var(--track)}
+.dots i.v{background:var(--soft)}
+.dots i.cur{background:var(--acc);transform:scaleY(1.4)}
+.play{width:64px;height:64px;flex:none;border-radius:50%;border:0;background:var(--acc);color:var(--accInk);display:grid;place-items:center}
+.play[aria-busy=true]{opacity:.6}
+#scrim{position:fixed;inset:0;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .25s;z-index:5}
+#scrim.on{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;background:var(--card);border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom);transform:translateY(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;z-index:6}
+#sheet.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:10px auto 0}
+.shh{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 0 20px}
+.shh h2{font:26px/1.1 'Rozha One',serif;margin:0}
+.x{width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+.shb{overflow-y:auto;padding:0 18px 22px;overscroll-behavior:contain}
+.shb section{display:none}.shb section.cur{display:block}
+.lbl{font-size:14px;color:var(--soft);font-weight:500;margin:16px 0 8px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chips.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chip{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--row);padding:6px 4px;font-size:16px;line-height:1.2}
+.chip small{display:block;font-size:12px;color:var(--soft)}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.chip[aria-pressed=true] small{color:inherit}
+.tempo{display:flex;align-items:center;gap:12px}
+.big{flex:1;text-align:center}
+.big b{display:block;font:46px/1 'Rozha One',serif}
+.big span{font-size:14px;color:var(--soft)}
+.rbtn{width:60px;height:60px;flex:none;border-radius:18px;border:1.5px solid var(--line);background:var(--row);font-size:28px;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.wide{width:100%;min-height:52px;margin-top:8px;border-radius:14px;border:1.5px solid var(--line);background:var(--row);font-weight:500}
+.vib{display:flex;gap:6px;margin-bottom:6px}
+.vib em{width:26px;flex:none;display:grid;place-items:center;font-style:normal;font-weight:600;color:var(--acc)}
+.vib span{flex:1;text-align:center;background:var(--row);border-radius:10px;padding:9px 2px;font-size:14px;overflow-wrap:anywhere;line-height:1.2}
+.vib span.cur{background:var(--acc);color:var(--accInk)}
+.note{font-size:14px;color:var(--soft);margin:8px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:360px){.row{grid-template-columns:92px minmax(0,1fr) 52px;gap:8px}}
+@media (prefers-reduced-motion:reduce){.strings i.hit{animation:glow 1.5s}@keyframes glow{0%,50%{background:var(--acc)}100%{background:var(--line)}}#sheet,#scrim{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><h1 class="brand">Riyaz Saathi</h1><span id="status" aria-live="polite">Tap play to begin</span></header>
+
+  <section class="key" aria-label="Your key">
+    <div class="strings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="klbl">Sa · your key</div>
+    <div class="kc" id="kc" role="listbox" aria-label="Key, swipe to change" tabindex="0"></div>
+    <div class="kinfo" aria-live="polite"><b id="kBpm">120</b> <span>BPM</span></div>
+    <div class="fine">
+      <button id="kBpmDn" aria-label="Slower">−</button>
+      <input type="range" id="bpm2" min="20" max="500" step="1" aria-label="Tempo in BPM">
+      <button id="kBpmUp" aria-label="Faster">+</button>
+    </div>
+  </section>
+
+  <section class="mix" aria-label="Instruments">
+    <div class="row m"><div class="nm"><b>Master</b></div><input type="range" id="vol-master" min="0" max="100" aria-label="Master volume"><span></span></div>
+    <div class="row" data-i="tanpura"><button class="nm" data-open="tanpura"><b>Tanpura 1<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></b><small id="sum-tanpura"></small></button><input type="range" id="vol-tanpura" min="0" max="100" aria-label="Tanpura 1 volume"><button class="sw" role="switch" id="sw-tanpura" aria-label="Tanpura 1 on"></button></div>
+    <div class="row" data-i="tanpura2"><button class="nm" data-open="tanpura2"><b>Tanpura 2<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></b><small id="sum-tanpura2"></small></button><input type="range" id="vol-tanpura2" min="0" max="100" aria-label="Tanpura 2 volume"><button class="sw" role="switch" id="sw-tanpura2" aria-label="Tanpura 2 on"></button></div>
+    <div class="row" data-i="tabla"><button class="nm" data-open="tabla"><b>Tabla<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></b><small id="sum-tabla"></small></button><input type="range" id="vol-tabla" min="0" max="100" aria-label="Tabla volume"><button class="sw" role="switch" id="sw-tabla" aria-label="Tabla on"></button></div>
+    <div class="row" data-i="manjira"><button class="nm" data-open="manjira"><b>Manjira<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></b><small id="sum-manjira"></small></button><input type="range" id="vol-manjira" min="0" max="100" aria-label="Manjira volume"><button class="sw" role="switch" id="sw-manjira" aria-label="Manjira on"></button></div>
+  </section>
+  <p class="hint">Tap an instrument's name for more settings. Space bar plays and stops.<br>Tabla recordings from <a href="https://github.com/oormicreations/naad" target="_blank" rel="noopener">Naad</a> by Oormi Creations, MIT License.</p>
+
+  <footer class="bar">
+    <button class="sum" data-open="tabla"><b id="bTaal">Teentaal</b> <span id="bBpm">· 120 BPM</span><div class="dots" id="dots" aria-hidden="true"></div></button>
+    <button class="play" id="play" aria-label="Play"><svg id="pIcon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+  </footer>
+</div>
+
+<div id="scrim"></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="grab"></div>
+  <div class="shh"><h2 id="shT">Tabla</h2><button class="x" id="shX" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="shb">
+    <section data-s="key">
+      <div class="lbl">Note</div><div class="chips c4" id="noteChips"></div>
+      <div class="lbl">Octave</div><div class="chips" id="octChips"></div>
+      <p class="note">Most male voices sit around octave 3 (C3–E3), most female voices higher in octave 3 (G3–B3).</p>
+    </section>
+    <section data-s="tanpura">
+      <div class="lbl">Tone</div><div class="chips" id="toneChips"></div>
+      <div class="lbl">Octave</div><div class="chips" id="tOctChips"></div>
+      <p class="note" id="recNote">Your tanpura recording, retuned to your key. Its strings and plucking speed are part of the recording, so those settings only apply to the Jawari and Smooth tones.</p>
+      <div id="synthOpts">
+        <div class="lbl">First string</div><div class="chips" id="firstChips"></div>
+        <p class="note" id="tStrings"></p>
+        <div class="lbl">Pluck speed <span id="spdLbl"></span></div>
+        <input type="range" id="spd" min="0" max="100" aria-label="Pluck speed">
+      </div>
+    </section>
+    <section data-s="tabla">
+      <div class="lbl">Taal</div><div class="chips" id="taalChips"></div>
+      <div class="lbl">Tempo</div>
+      <div class="tempo"><button class="rbtn" id="bpmDn" aria-label="Slower">−</button><div class="big"><b id="bpmV">120</b><span id="laya">BPM · Madhya</span></div><button class="rbtn" id="bpmUp" aria-label="Faster">+</button></div>
+      <input type="range" id="bpm" min="20" max="500" step="1" aria-label="Tempo in BPM">
+      <button class="wide" id="tap">Tap tempo</button>
+      <div class="lbl">Theka</div><div id="theka"></div>
+    </section>
+    <section data-s="manjira">
+      <div class="lbl">Pattern</div><div class="chips" id="patChips"></div>
+      <p class="note">Ching–chak rings on each beat with a muted chak between beats. Claps only plays on sam and the tali beats.</p>
+    </section>
+  </div>
+</div>
+
+<script src="tabla-samples.js"></script>
+<script src="tanpura-sample.js"></script>
+<script>
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function tanpuraRender(f0,seed,sr,dur){
+  const N=Math.floor(sr*dur),out=new Float32Array(N),B=128,nb=Math.ceil(N/B),r=rng(seed);
+  for(let n=1;n<=70;n++){
+    const f=f0*n*(1+0.00002*n*n)*(1+(r()-.5)*0.0004);
+    if(f>Math.min(11000,sr*0.45))break;
+    const w=2*Math.PI*f/sr,cw=Math.cos(w),sw=Math.sin(w),ph=r()*6.283,base=Math.pow(n,-0.8)/(1+(f/3000)*(f/3000)),tau=6/(1+0.06*n);
+    let c=Math.cos(ph),s=Math.sin(ph),a0=0;
+    for(let b=0;b<nb;b++){
+      const i0=b*B,i1=Math.min(N,i0+B),t=i1/sr,pk=3.5+24*Math.exp(-t/1.7),wd=2+0.18*pk,x=(n-pk)/wd;
+      const a1=base*Math.exp(-t/tau)*(1+2.4*Math.exp(-x*x/2)*(1+0.25*Math.sin(3.46*t+n*0.7)))*Math.min(1,t/0.005);
+      const da=(a1-a0)/(i1-i0);let a=a0;
+      for(let i=i0;i<i1;i++){out[i]+=a*s;const ns=s*cw+c*sw;c=c*cw-s*sw;s=ns;a+=da}
+      a0=a1;const m=1/Math.sqrt(c*c+s*s);c*=m;s*=m;
+    }
+  }
+  let p=0;for(let i=0;i<N;i++){const v=Math.abs(out[i]);if(v>p)p=v}
+  const g=0.6/(p||1),fade=Math.floor(sr*0.4);
+  for(let i=0;i<N;i++)out[i]*=g*(i>N-fade?(N-i)/fade:1);
+  return out;
+}
+function tanpuraString(f0,seed,sr,dur,J,P){
+  const N=Math.floor(sr*dur),out=new Float32Array(N),r=rng(seed);
+  J=J||0.03;P=P||{b:44,s:100,a:90};
+  const lb=Math.pow(4,(50-P.b)/50),ec=Math.min(0.95,0.5*Math.pow(2,(P.b-50)/50)),sm=Math.pow(3,(P.s-50)/50),at=0.0005*Math.pow(400,P.a/100);
+  const pols=[[1,J,1],[1.0004,J*0.6,0.55]];
+  for(const [det,jw,amp] of pols){
+    const f=f0*det,s=0.05*lb,D=sr/f-s,L=Math.ceil(D*1.2)+8,buf=new Float32Array(L);
+    let lp=0,lp2=0;
+    for(let i=0;i<L;i++){const n=r()*2-1;lp+=ec*(n-lp);lp2+=ec*(lp-lp2);buf[i]=lp2}
+    let m=0;for(let i=0;i<L;i++)m=Math.max(m,Math.abs(buf[i]));for(let i=0;i<L;i++)buf[i]*=0.5/m;
+    const T60=(24+300/f)*sm,g=Math.pow(10,-3/(f*T60));
+    let w=0,x1=0,y=0,e=0.3;const ed=Math.exp(-1/(sr*0.05));
+    for(let n=0;n<N;n++){
+      const ay=y>0?y:-y;e=ay>e?ay:e*ed;const u=y>0?y/(e+1e-5):0,jt=jw*(0.55+0.45*Math.exp(-n/(sr*2.5))),De=D*(1-jt*u),rp=w-De+L*2,i0=Math.floor(rp),fr=rp-i0,a=buf[i0%L],b=buf[(i0+1)%L],x=a+(b-a)*fr;
+      y=g*((1-s)*x+s*x1);x1=x;buf[w]=y;w=(w+1)%L;out[n]+=amp*y;
+    }
+  }
+  let xm=0,ym=0,p=0;const atk=Math.max(1,Math.floor(sr*at));
+  for(let n=0;n<N;n++){const v=out[n];ym=v-xm+0.995*ym;xm=v;out[n]=ym*(n<atk?(1-Math.cos(Math.PI*n/atk))/2:1);const a=Math.abs(out[n]);if(a>p)p=a}
+  const gg=0.6/(p||1),fade=Math.floor(sr*0.4);
+  for(let n=0;n<N;n++)out[n]*=gg*(n>N-fade?(N-n)/fade:1);
+  return out;
+}
+{
+const NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const HARM=['White 1','Black 1','White 2','Black 2','White 3','White 4','Black 3','White 5','Black 4','White 6','Black 5','White 7'];
+const FIRST={pa:{n:'Pa',r:.75},ma:{n:'Ma',r:2/3},ni:{n:'Ni',r:15/16}};
+const PATS={chingchak:'Ching–chak',every:'Every beat',tali:'Claps only'};
+const TAALS=[
+ {id:'teentaal',name:'Teentaal',div:[4,4,4,4],marks:['X','2','0','3'],theka:['Dha','Dhin','Dhin','Dha','Dha','Dhin','Dhin','Dha','Dha','Tin','Tin','Ta','Ta','Dhin','Dhin','Dha']},
+ {id:'ektaal',name:'Ektaal',div:[2,2,2,2,2,2],marks:['X','0','2','0','3','4'],theka:['Dhin','Dhin','Dha Ge','Ti Ra Ki Ta','Tu','Na','Kat','Ta','Dha Ge','Ti Ra Ki Ta','Dhin','Na']},
+ {id:'jhaptaal',name:'Jhaptaal',div:[2,3,2,3],marks:['X','2','0','3'],theka:['Dhi','Na','Dhi','Dhi','Na','Ti','Na','Dhi','Dhi','Na']},
+ {id:'keherwa',name:'Keherwa',div:[4,4],marks:['X','0'],theka:['Dha','Ge','Na','Ti','Na','Ka','Dhi','Na']},
+ {id:'rupak',name:'Rupak',div:[3,2,2],marks:['0','1','2'],theka:['Tin','Tin','Na','Dhi','Na','Dhi','Na']},
+ {id:'dadra',name:'Dadra',div:[3,3],marks:['X','0'],theka:['Dha','Dhi','Na','Dha','Ti','Na']}];
+TAALS.forEach(T=>{T.beats=T.theka.length;T.vibOf=[];T.markAt=[];let i=0;T.div.forEach((n,v)=>{for(let j=0;j<n;j++){T.vibOf[i]=v;T.markAt[i]=j?null:T.marks[v];i++}})});
+const BOL={dha:['na','ge'],dhin:['tin','ge'],dhi:['tin','ge'],na:['na'],ta:['na'],tin:['tin'],tu:['tun'],tun:['tun'],ti:['te'],te:['te'],ra:['ra'],ki:['ke'],ke:['ke'],ka:['ke'],kat:['ke'],ge:['ge'],ga:['ge']};
+const DAYAN={na:1,tin:1,tun:1,te:1,ra:1};
+const KEY='riyaz-saathi-v1';
+const LAB={b:44,s:100,a:90};
+const DEF={semi:13,cents:0,master:80,tanpura:{on:true,vol:70,first:'pa',gap:1.25,oct:0,tone:'recorded'},tanpura2:{on:false,vol:55,first:'ma',gap:1.45,oct:0,tone:'recorded'},tabla:{on:true,vol:75,taal:'teentaal',bpm:120},manjira:{on:true,vol:45,pattern:'chingchak'}};
+let S=JSON.parse(JSON.stringify(DEF));
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v){S={...DEF,...v,tanpura:{...DEF.tanpura,...v.tanpura},tanpura2:{...DEF.tanpura2,...v.tanpura2},tabla:{...DEF.tabla,...v.tabla},manjira:{...DEF.manjira,...v.manjira}}}}catch(e){}
+if(!TAALS.some(t=>t.id==S.tabla.taal))S.tabla.taal='teentaal';
+const TONES={recorded:{n:'Recorded',d:'your tanpura'},string:{n:'Jawari',d:'synthesized'},classic:{n:'Smooth',d:'synthesized'}};
+const TP=['tanpura','tanpura2'],INST=['tanpura','tanpura2','tabla','manjira'];
+TP.forEach(k=>{if(!FIRST[S[k].first])S[k].first='pa';if(![-1,0,1].includes(S[k].oct))S[k].oct=0;if(!TONES[S[k].tone]||!(S.v>=2))S[k].tone='recorded'});S.v=2;
+if(!PATS[S.manjira.pattern])S.manjira.pattern='chingchak';
+S.semi=Math.max(0,Math.min(35,S.semi|0));delete S.lab;S.cents=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.getElementById(s);
+const taal=()=>TAALS.find(t=>t.id==S.tabla.taal);
+const saFreq=()=>65.4064*Math.pow(2,S.semi/12);
+const cr=()=>Math.pow(2,S.cents/1200);
+const K={tanpura:.9,tanpura2:.9,tabla:1,manjira:.6};
+
+/* ---------- audio ---------- */
+let ctx=null,masterG,fadeG,buses={},TB={},NP={tanpura:{t:0,i:0},tanpura2:{t:0,i:0}},TBL=null,MJ=null,readyP=null,playing=false,active=new Set();
+let nextBeat=0,beatIdx=0,pendingTaal=false,bq=[],pq=[],tid=0;
+function initAudio(){
+  if(ctx)return;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  ctx=new AC({latencyHint:'playback'});
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-12;comp.knee.value=10;comp.ratio.value=3;comp.attack.value=.005;comp.release.value=.2;
+  fadeG=ctx.createGain();fadeG.gain.value=0;masterG=ctx.createGain();
+  masterG.connect(fadeG);fadeG.connect(comp);comp.connect(ctx.destination);
+  const rev=ctx.createConvolver(),len=Math.floor(ctx.sampleRate*2.2),ir=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+  rev.buffer=ir;const wet=ctx.createGain();wet.gain.value=.25;rev.connect(wet);wet.connect(masterG);
+  for(const k of INST){const g=ctx.createGain(),s=ctx.createGain();g.connect(masterG);s.gain.value=k.startsWith('tanpura')?.35:.18;g.connect(s);s.connect(rev);buses[k]=g}
+  applyGains(true);
+}
+function applyGains(now){
+  if(!ctx)return;const t=ctx.currentTime;
+  const set=(p,v)=>{if(now){p.cancelScheduledValues(t);p.setValueAtTime(v,t)}else p.setTargetAtTime(v,t,.04)};
+  set(masterG.gain,Math.pow(S.master/100,2)*1.1);
+  for(const k in buses)set(buses[k].gain,S[k].on?Math.pow(S[k].vol/100,2)*K[k]:0);
+}
+function play(buf,t,vel,bus,rate){
+  if(!buf)return;const s=ctx.createBufferSource(),g=ctx.createGain();
+  s.buffer=buf;s.playbackRate.value=rate||1;g.gain.value=vel;s.connect(g);g.connect(bus);s.start(t);
+  active.add(s);s.onended=()=>{active.delete(s);g.disconnect()};
+}
+function P(o,f,a,tau,t0,att,bend){t0=t0||0;att=att||.002;const os=o.createOscillator(),g=o.createGain();
+  os.frequency.setValueAtTime(f*(1+(bend||0)),t0);if(bend)os.frequency.exponentialRampToValueAtTime(f,t0+.05);
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(a,t0+att);g.gain.setTargetAtTime(0,t0+att,tau);
+  os.connect(g);g.connect(o.destination);os.start(t0);os.stop(t0+att+tau*9)}
+function Nz(o,type,freq,q,a,tau){const n=o.createBufferSource(),len=Math.ceil(o.sampleRate*.4),b=o.createBuffer(1,len,o.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=Math.random()*2-1;n.buffer=b;const fl=o.createBiquadFilter();fl.type=type;fl.frequency.value=freq;fl.Q.value=q;
+  const g=o.createGain();g.gain.setValueAtTime(a,0);g.gain.setTargetAtTime(0,.001,tau);n.connect(fl);fl.connect(g);g.connect(o.destination);n.start(0)}
+const parts=(o,f,list,att,bend)=>list.forEach(([m,a,t])=>P(o,f*m,a,t,0,att,bend));
+const STROKES={
+ na:{len:1.2,pk:.8,fn:(o,f)=>{parts(o,f,[[1,.35,.32],[2,.55,.26],[3,.34,.18],[4,.22,.14],[5,.14,.1],[6.2,.08,.05]],.002,.012);Nz(o,'bandpass',3600,1.2,.6,.006)}},
+ tin:{len:1.2,pk:.62,fn:(o,f)=>{parts(o,f,[[1,.22,.28],[2,.6,.4],[3,.16,.22],[4,.07,.12]],.003,.006);Nz(o,'bandpass',2600,1,.3,.005)}},
+ tun:{len:1.8,pk:.72,fn:(o,f)=>{parts(o,f,[[1,.8,.5],[2,.22,.22],[3,.06,.12]],.006,.01);Nz(o,'lowpass',1400,.7,.25,.01)}},
+ te:{len:.4,pk:.55,fn:(o,f)=>{P(o,f,.3,.025,0,.002,.03);P(o,f*2.4,.15,.015);Nz(o,'bandpass',1900,.9,.8,.022)}},
+ ra:{len:.4,pk:.38,fn:(o,f)=>{P(o,f,.2,.02);Nz(o,'bandpass',2400,.9,.7,.018)}},
+ ge:{len:1.8,pk:.85,fn:o=>{const os=o.createOscillator(),g=o.createGain();os.frequency.setValueAtTime(78,0);os.frequency.linearRampToValueAtTime(100,.09);os.frequency.linearRampToValueAtTime(94,.9);
+   g.gain.setValueAtTime(0,0);g.gain.linearRampToValueAtTime(1,.004);g.gain.setTargetAtTime(0,.004,.3);os.connect(g);g.connect(o.destination);os.start(0);os.stop(1.8);
+   P(o,196,.18,.12,0,.004);Nz(o,'lowpass',280,.7,.7,.03)}},
+ ke:{len:.4,pk:.5,fn:o=>{Nz(o,'lowpass',900,.8,.9,.025);P(o,150,.4,.03)}}
+};
+const MANJ={
+ ching:{len:2.6,pk:.6,fn:o=>{[[2093,.5,.55],[2161,.4,.5],[3318,.35,.42],[3402,.3,.4],[4630,.25,.32],[5588,.2,.3],[5652,.18,.28],[7015,.12,.22],[8420,.08,.18]].forEach(([f,a,t])=>P(o,f,a,t,0,.001));Nz(o,'highpass',6000,.7,.5,.015)}},
+ chak:{len:.3,pk:.42,fn:o=>{[[2093,.4,.02],[3318,.3,.018],[4630,.25,.015],[5588,.2,.012]].forEach(([f,a,t])=>P(o,f,a,t,0,.001));Nz(o,'bandpass',5200,1,.8,.025)}}
+};
+async function renderSet(defs,f){
+  const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext,out={},sr=ctx.sampleRate;
+  await Promise.all(Object.entries(defs).map(async([k,d])=>{
+    const o=new OAC(1,Math.ceil(sr*d.len),sr);d.fn(o,f);const b=await o.startRendering(),c=b.getChannelData(0);
+    let p=0;for(let i=0;i<c.length;i++){const v=Math.abs(c[i]);if(v>p)p=v}const g=d.pk/(p||1);for(let i=0;i<c.length;i++)c[i]*=g;out[k]=b}));
+  return out;
+}
+const dayanF=()=>{let f=saFreq();while(f<233)f*=2;while(f>=466)f/=2;return f};
+async function renderTabla(){const id=++tid,r=await renderSet(STROKES,dayanF());if(id===tid)TBL=r}
+async function renderManjira(){MJ=await renderSet(MANJ,0)}
+/* Recorded tabla strokes (tabla-samples.js); the synth strokes above are the fallback. */
+let SMP=null;const lastV={};
+function loadSamples(){
+  const T=window.TABLA_SAMPLES;if(!T||SMP)return;
+  try{const out={};
+    for(const k in T.set)out[k]=T.set[k].map(v=>{const bin=atob(v.d),n=bin.length>>1,b=ctx.createBuffer(1,n,T.sr),c=b.getChannelData(0);
+      for(let i=0;i<n;i++){let x=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(x>32767)x-=65536;c[i]=x/32768}
+      return{buf:b,f0:v.f0}});
+    SMP=out}catch(e){SMP=null}
+}
+const sampleT=()=>{let f=saFreq();while(f<185)f*=2;while(f>=370)f/=2;return f};
+const SBOL={dha:['dha'],dhin:['dhin'],dhi:['dhin'],din:['dhin'],dhit:['dhit'],dhun:['dhun'],na:['na'],ta:['ta'],tin:['tin'],tun:['tun'],tu:['tun'],ti:['ti'],te:['ti'],tit:['ti'],ra:['ti',.6],ri:['ti',.6],ki:['ke'],ke:['ke'],ka:['ke'],kat:['ke',1.15],ge:['ge'],ghe:['ge'],ga:['ga']};
+/* Recorded tanpura (tanpura-sample.js): a seamless loop, retuned with playbackRate. */
+const REC_SA=196.9;let TPS=null;const LOOP={};
+function loadTanpuraSample(){const T=window.TANPURA_SAMPLE;if(!T||TPS)return;
+  try{const b=ctx.createBuffer(2,T.len,T.sr);[T.L,T.R].forEach((d,c)=>{const bin=atob(d),ch=b.getChannelData(c);for(let i=0;i<T.len;i++){let x=bin.charCodeAt(2*i)|(bin.charCodeAt(2*i+1)<<8);if(x>32767)x-=65536;ch[i]=x/32768}});
+    TPS={buf:b,g:T.g,cyc:T.len/T.sr/T.cycles}}catch(e){TPS=null}}
+const recRate=tk=>saFreq()*Math.pow(2,S[tk].oct)/REC_SA*(tk=='tanpura2'?1.0006:1);
+function startLoop(tk,t,ti){const s=ctx.createBufferSource(),g=ctx.createGain(),off=ti?TPS.buf.duration/2:0;s.buffer=TPS.buf;s.loop=true;s.playbackRate.value=recRate(tk);
+  g.gain.setValueAtTime(0,t);g.gain.setTargetAtTime(TPS.g,t,.15);s.connect(g);g.connect(buses[tk]);s.start(t,off);LOOP[tk]={s,g};active.add(s);s.onended=()=>{active.delete(s);g.disconnect()}}
+function stopLoop(tk){const L=LOOP[tk];if(!L)return;delete LOOP[tk];const t=ctx.currentTime;L.g.gain.setTargetAtTime(0,t,.08);try{L.s.stop(t+.6)}catch(e){}}
+function retuneLoops(){if(!ctx)return;for(const tk in LOOP)LOOP[tk].s.playbackRate.setTargetAtTime(recRate(tk),ctx.currentTime,.05)}
+function pickV(k){const a=SMP[k];if(a.length<2)return a[0];let i;do{i=Math.floor(Math.random()*a.length)}while(i===lastV[k]);lastV[k]=i;return a[i]}
+let wk=null,wid=0;const wpend={},wlast={};
+function getWorker(){
+  if(wk!==null)return wk;
+  try{
+    const src=rng.toString()+'\n'+tanpuraRender.toString()+'\n'+tanpuraString.toString()+'\nonmessage=e=>{const{id,sr,dur,fs,sd,tone,lab}=e.data;fs.forEach((f,k)=>{const d=tone=="classic"?tanpuraRender(f,k*7919+sd,sr,dur):tanpuraString(f,k*7919+sd,sr,dur,0.03,lab);postMessage({id,k,d},[d.buffer])})}';
+    wk=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+    wk.onmessage=e=>{const p=wpend[e.data.id];if(p)p.done(e.data.k,e.data.d)};
+    wk.onerror=()=>{wk=false;Object.values(wpend).forEach(p=>p.local())};
+  }catch(e){wk=false}
+  return wk;
+}
+function renderTanpura(tk){
+  const sa=saFreq()*Math.pow(2,S[tk].oct),fs=[sa*FIRST[S[tk].first].r,sa,sa/2],id=wlast[tk]=++wid,sr=ctx.sampleRate,tone=S[tk].tone,lab=LAB,dur=tone=='classic'?7:8+4*lab.s/100;
+  return new Promise(res=>{
+    const got=[];let n=0;
+    const done=(k,d)=>{if(got[k])return;const b=ctx.createBuffer(1,d.length,sr);b.getChannelData(0).set(d);got[k]=b;
+      if(++n==3){delete wpend[id];if(id===wlast[tk]){got.g=tone=='classic'?1:1.5;TB[tk]=got}res()}};
+    const sd=tk=='tanpura2'?101:3,local=()=>{fs.forEach((f,k)=>{if(!got[k])done(k,tone=='classic'?tanpuraRender(f,k*7919+sd,sr,dur):tanpuraString(f,k*7919+sd,sr,dur,0.03,lab))})};
+    const w=getWorker();
+    if(w){wpend[id]={done,local};w.postMessage({id,sr,dur,fs,sd,tone,lab})}else setTimeout(local,0);
+  });
+}
+function ready(){loadSamples();loadTanpuraSample();if(!readyP)readyP=Promise.all([renderTanpura('tanpura'),renderTanpura('tanpura2'),renderTabla(),renderManjira()]);return readyP}
+const rts={};function retune(which){if(!ctx)return;retuneLoops();clearTimeout(rts[which]);rts[which]=setTimeout(()=>{if(which=='all'){TP.forEach(renderTanpura);renderTabla()}else if(which=='tp')TP.forEach(renderTanpura);else renderTanpura(which)},150)}
+
+function playBol(str,t,d,vel){
+  const ps=str.split(' '),sd=d/ps.length;
+  ps.forEach((p,j)=>{const ks=BOL[p.toLowerCase()]||[],v=vel*(j?.78:1)*(.94+Math.random()*.12);
+    if(SMP){const m=SBOL[p.toLowerCase()];if(m&&SMP[m[0]]){const s=pickV(m[0]);play(s.buf,t+j*sd,v*(m[1]||1),buses.tabla,s.f0?sampleT()/s.f0*cr():1)}return}
+    ks.forEach(k=>{
+      if(SMP&&SMP[k]){const s=pickV(k);play(s.buf,t+j*sd,v*(k=='ge'&&ks.length>1?.85:1),buses.tabla,s.f0?sampleT()/s.f0*cr():1)}
+      else if(TBL)play(TBL[k],t+j*sd,v*(k=='ge'?.9:1),buses.tabla,DAYAN[k]?cr():1)})});
+}
+function playManjira(T,i,t,d){
+  const m=T.markAt[i],khali=T.marks[T.vibOf[i]]=='0',p=S.manjira.pattern;
+  if(p=='tali'){if(m!=null&&m!='0')play(MJ.ching,t,i==0?1:.85,buses.manjira);return}
+  play(MJ.ching,t,(i==0?1:m!=null?.85:.7)*(khali?.75:1),buses.manjira);
+  if(p=='chingchak'&&d>.22)play(MJ.chak,t+d/2,.6,buses.manjira);
+}
+function tick(){
+  if(!playing||!ctx)return;
+  const now=ctx.currentTime,ahead=document.hidden?1.5:.15;
+  TP.forEach((tk,ti)=>{const st=S[tk],tb=TB[tk],np=NP[tk],rec=st.tone=='recorded'&&TPS;
+    if((!st.on||!rec)&&LOOP[tk])stopLoop(tk);
+    if(!st.on)return;
+    if(rec){if(!LOOP[tk]){startLoop(tk,now+.05,ti);np.t=now+.05;np.i=0}
+      while(np.t<now+ahead){pq.push({t:np.t,s:(np.i%4)+ti*4});np.t+=TPS.cyc/4/recRate(tk);np.i++}
+      return}
+    if(!tb)return;
+    if(np.t<now){np.t=now+.05+ti*st.gap*.5;np.i=0}
+    const g=st.gap,gaps=[g,g,g,g*1.7];
+    while(np.t<now+ahead){const k=np.i%4,buf=k==0?tb[0]:k==3?tb[2]:tb[1];
+      play(buf,np.t,(.85+Math.random()*.15)*(tb.g||1),buses[tk],cr()*(k==2?1.0009:1)*(ti?1.0004:1));pq.push({t:np.t,s:k+ti*4});
+      np.t+=gaps[k]*(.97+Math.random()*.06);np.i++}
+  });
+  if(nextBeat<now-.2)nextBeat=now+.05;
+  while(nextBeat<now+ahead){
+    if(pendingTaal){beatIdx=0;pendingTaal=false}
+    const T=taal(),i=beatIdx%T.beats,d=60/S.tabla.bpm,vel=i==0?1:T.markAt[i]!=null?.9:.8;
+    if(S.tabla.on&&(SMP||TBL))playBol(T.theka[i],nextBeat,d,vel);
+    if(S.manjira.on&&MJ)playManjira(T,i,nextBeat,d);
+    bq.push({t:nextBeat,i,id:T.id});nextBeat+=d;beatIdx=(i+1)%T.beats;
+  }
+}
+let ticker=null;
+function startTicker(){
+  if(ticker)return;
+  try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),25)'],{type:'text/javascript'})));w.onmessage=tick;w.onerror=()=>{ticker=setInterval(tick,25)};ticker=w}
+  catch(e){ticker=setInterval(tick,25)}
+}
+let sil=null,lock=null;
+function keepAlive(on){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{
+    if(on&&!sil){const sr=8000,n=sr/2,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+      w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+      v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+      sil=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));sil.loop=true;sil.setAttribute('playsinline','')}
+    if(sil){on?sil.play().catch(()=>{}):sil.pause()}
+  }catch(e){}
+  if(on&&navigator.wakeLock&&!lock)navigator.wakeLock.request('screen').then(l=>{lock=l;l.addEventListener('release',()=>{lock=null})}).catch(()=>{});
+  if(!on&&lock){lock.release().catch(()=>{});lock=null}
+}
+document.addEventListener('visibilitychange',()=>{if(playing&&!document.hidden)keepAlive(true)});
+
+async function togglePlay(){
+  if(playing){stop();return}
+  initAudio();keepAlive(true);
+  try{await ctx.resume()}catch(e){}
+  const pb=$('play');pb.setAttribute('aria-busy','true');$('status').textContent='Tuning instruments…';
+  await ready();pb.removeAttribute('aria-busy');
+  playing=true;const t=ctx.currentTime+.12;nextBeat=t;beatIdx=0;NP.tanpura={t:t+.02,i:0};NP.tanpura2={t:t+.02+S.tanpura2.gap*.5,i:0};pendingTaal=false;bq=[];pq=[];
+  fadeG.gain.cancelScheduledValues(ctx.currentTime);fadeG.gain.setTargetAtTime(1,ctx.currentTime,.02);
+  startTicker();tick();renderPlay();
+}
+function stop(){
+  playing=false;keepAlive(false);
+  if(ctx){fadeG.gain.cancelScheduledValues(ctx.currentTime);fadeG.gain.setTargetAtTime(0,ctx.currentTime,.08);
+    const old=[...active];setTimeout(()=>old.forEach(s=>{try{s.stop()}catch(e){}}),450)}
+  for(const k in LOOP)delete LOOP[k];
+  bq=[];pq=[];showBeat(-1);renderPlay();
+}
+
+/* ---------- UI ---------- */
+const setP=el=>el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');
+function renderPlay(){
+  $('play').setAttribute('aria-label',playing?'Stop':'Play');
+  $('pIcon').innerHTML=playing?'<rect x="6" y="6" width="12" height="12" rx="2"/>':'<path d="M7 4.5v15l13-7.5z"/>';
+  $('status').textContent=playing?'Playing':'Stopped';
+}
+function renderKey(){
+  const n=S.semi%12,o=2+Math.floor(S.semi/12),hz=saFreq()*cr();
+  markKey();
+  $('noteChips').innerHTML=NOTES.map((x,i)=>`<button class="chip" data-note="${i}" aria-pressed="${i==n}">${x}<small>${HARM[i]}</small></button>`).join('');
+  $('octChips').innerHTML=[2,3,4].map(x=>`<button class="chip" data-oct="${x}" aria-pressed="${x==o}">Octave ${x}<small>${NOTES[n]}${x} · ${(65.4064*Math.pow(2,(x-2)+n/12)).toFixed(0)} Hz</small></button>`).join('');
+  renderTanpuraSheet();
+}
+const spdName=g=>g>1.6?'slow':g<1?'fast':'medium';
+let curTP='tanpura';const OCTN={'-1':'Lower','0':'Same','1':'Higher'};
+function renderTanpuraSheet(){
+  const T=S[curTP],f=T.first,n=S.semi%12;
+  $('firstChips').innerHTML=Object.entries(FIRST).map(([k,v])=>`<button class="chip" data-first="${k}" aria-pressed="${k==f}">${v.n}<small>${k=='pa'?'most raags':k=='ma'?'no Pa in raag':'Ni-heavy raags'}</small></button>`).join('');
+  $('toneChips').innerHTML=Object.entries(TONES).map(([k,v])=>`<button class="chip" data-tone="${k}" aria-pressed="${k==T.tone}">${v.n}<small>${v.d}</small></button>`).join('');
+  $('tOctChips').innerHTML=[-1,0,1].map(o=>`<button class="chip" data-toct="${o}" aria-pressed="${o==T.oct}">${OCTN[o]}<small>Sa ${NOTES[n]}${2+Math.floor(S.semi/12)+o}</small></button>`).join('');
+  const rec=T.tone=='recorded';$('recNote').hidden=!rec;$('synthOpts').hidden=rec;
+  $('tStrings').textContent='Strings: '+FIRST[f].n+' (low) · Sa · Sa · Sa (low octave), tuned to '+NOTES[n]+'.';
+  $('spd').value=Math.round((2.2-T.gap)/1.5*100);setP($('spd'));$('spdLbl').textContent='· '+spdName(T.gap);
+}
+const laya=b=>b<60?'Vilambit':b<=160?'Madhya':'Drut';
+let dotEls=[],thekaEls=[];
+function renderTaal(){
+  const T=taal(),b=S.tabla.bpm;
+  $('taalChips').innerHTML=TAALS.map(t=>`<button class="chip" data-taal="${t.id}" aria-pressed="${t.id==T.id}">${t.name}<small>${t.beats} beats</small></button>`).join('');
+  $('bpmV').textContent=b;$('laya').textContent='BPM · '+laya(b);$('bpm').value=b;setP($('bpm'));$('bpm2').value=b;setP($('bpm2'));$('kBpm').textContent=b;
+  $('bTaal').textContent=T.name;$('bBpm').textContent='· '+b+' BPM';
+  let i=0;
+  $('dots').innerHTML=T.div.map(n=>{let h=`<div style="flex:${n}">`;for(let j=0;j<n;j++,i++)h+=`<i class="${j?'':'v'}" data-b="${i}"></i>`;return h+'</div>'}).join('');
+  i=0;
+  $('theka').innerHTML=T.div.map((n,v)=>{let h=`<div class="vib"><em>${T.marks[v]}</em>`;for(let j=0;j<n;j++,i++)h+=`<span data-b="${i}">${T.theka[i].split(' ').join('')}</span>`;return h+'</div>'}).join('');
+  dotEls=[...$('dots').querySelectorAll('i')];thekaEls=[...$('theka').querySelectorAll('span')];
+  renderRows();
+}
+function renderRows(){
+  const T=taal();
+  TP.forEach(k=>{$('sum-'+k).textContent=(S[k].tone=='recorded'?'Recorded':FIRST[S[k].first].n+' · '+spdName(S[k].gap))+(S[k].oct?' · '+OCTN[S[k].oct].toLowerCase():'')});
+  $('sum-tabla').textContent=T.name+' · '+S.tabla.bpm;
+  $('sum-manjira').textContent=PATS[S.manjira.pattern];
+  $('patChips').innerHTML=Object.entries(PATS).map(([k,v])=>`<button class="chip" data-pat="${k}" aria-pressed="${k==S.manjira.pattern}">${v}</button>`).join('');
+  for(const k of INST){$('sw-'+k).setAttribute('aria-checked',S[k].on);document.querySelector(`.row[data-i=${k}]`).classList.toggle('off',!S[k].on);const r=$('vol-'+k);r.value=S[k].vol;setP(r)}
+  $('vol-master').value=S.master;setP($('vol-master'));
+}
+let curB=-1;
+function showBeat(i){
+  if(curB>=0){dotEls[curB]&&dotEls[curB].classList.remove('cur');thekaEls[curB]&&thekaEls[curB].classList.remove('cur')}
+  curB=i;if(i>=0){dotEls[i]&&dotEls[i].classList.add('cur');thekaEls[i]&&thekaEls[i].classList.add('cur')}
+}
+const strEls=[...document.querySelectorAll('.strings i')];
+function hit(k){const e=strEls[k];e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')}
+function frame(){
+  if(ctx&&playing){const now=ctx.currentTime;let c=null;
+    while(bq.length&&bq[0].t<=now)c=bq.shift();if(c&&c.id==S.tabla.taal)showBeat(c.i);
+    let h=-1;while(pq.length&&pq[0].t<=now)h=pq.shift().s;if(h>=0&&!document.hidden)hit(h)}
+  requestAnimationFrame(frame);
+}
+
+function setSemi(v){v=Math.max(0,Math.min(35,v));if(v==S.semi)return;S.semi=v;renderKey();save();retune('all')}
+function setBpm(v){S.tabla.bpm=Math.max(20,Math.min(500,Math.round(v)));renderTaal();save()}
+
+const kc=$('kc');
+kc.innerHTML='<div class="pad"></div>'+Array.from({length:36},(_,i)=>`<button class="ki" role="option" data-semi="${i}" tabindex="-1" aria-label="${NOTES[i%12]}${2+Math.floor(i/12)}, ${HARM[i%12]}"><b>${NOTES[i%12]}<sup>${2+Math.floor(i/12)}</sup></b><span class="sub">${HARM[i%12]}</span></button>`).join('')+'<div class="pad"></div>';
+const kis=[...kc.querySelectorAll('.ki')];
+function centerKey(smooth){const el=kis[S.semi];kc.scrollTo({left:el.offsetLeft-(kc.clientWidth-el.offsetWidth)/2,behavior:smooth?'smooth':'auto'})}
+function markKey(){kis.forEach((e,i)=>{e.classList.toggle('on',i==S.semi);e.setAttribute('aria-selected',i==S.semi)});kc.setAttribute('aria-activedescendant','')}
+let kst;kc.addEventListener('scroll',()=>{clearTimeout(kst);kst=setTimeout(()=>{const c=kc.scrollLeft+kc.clientWidth/2;let best=0,bd=1e9;kis.forEach((e,i)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;best=i}});if(best!==S.semi)setSemi(best)},140)},{passive:true});
+let drag=null,noClick=false;
+const nearestKey=extra=>{const c=kc.scrollLeft+kc.clientWidth/2+(extra||0);let best=0,bd=1e9;kis.forEach((e,i)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;best=i}});return best};
+kc.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return;drag={x:e.clientX,sl:kc.scrollLeft,moved:false,id:e.pointerId,lx:e.clientX,lt:performance.now(),v:0}});
+kc.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;
+  if(!drag.moved&&Math.abs(dx)>4){drag.moved=true;kc.classList.add('drag');try{kc.setPointerCapture(drag.id)}catch(_){}}
+  if(drag.moved){const t=performance.now();drag.v=0.7*drag.v+0.3*((e.clientX-drag.lx)/Math.max(1,t-drag.lt));drag.lx=e.clientX;drag.lt=t;kc.scrollLeft=drag.sl-dx;e.preventDefault()}});
+const endDrag=()=>{if(!drag)return;const d=drag;drag=null;if(!d.moved)return;
+  kc.classList.remove('drag');noClick=true;setTimeout(()=>{noClick=false},0);
+  const i=nearestKey(-d.v*180);if(i!==S.semi)setSemi(i);centerKey(true)};
+kc.addEventListener('pointerup',endDrag);kc.addEventListener('pointercancel',endDrag);kc.addEventListener('lostpointercapture',endDrag);
+kc.addEventListener('dragstart',e=>e.preventDefault());
+kc.addEventListener('click',e=>{if(noClick)return;const b=e.target.closest('.ki');if(!b)return;const i=+b.dataset.semi;if(i===S.semi)openSheet('key',b);else{setSemi(i);centerKey(true)}});
+kc.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();setSemi(S.semi+(e.key=='ArrowRight'?1:-1));centerKey(true)}});
+new ResizeObserver(()=>centerKey(false)).observe(kc);
+$('bpm2').oninput=e=>setBpm(+e.target.value);
+$('play').onclick=togglePlay;
+$('vol-master').oninput=e=>{S.master=+e.target.value;setP(e.target);applyGains();save()};
+for(const k of INST){
+  $('vol-'+k).oninput=e=>{S[k].vol=+e.target.value;setP(e.target);applyGains();save()};
+  $('sw-'+k).onclick=()=>{S[k].on=!S[k].on;renderRows();applyGains();save()};
+}
+$('spd').oninput=e=>{S[curTP].gap=+(2.2-e.target.value/100*1.5).toFixed(2);setP(e.target);$('spdLbl').textContent='· '+spdName(S[curTP].gap);renderRows();save()};
+$('bpm').oninput=e=>setBpm(+e.target.value);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.open)openSheet(d.open,b);
+  if(d.note!=null){setSemi(Math.floor(S.semi/12)*12+ +d.note);centerKey(true)}
+  if(d.oct!=null){setSemi((d.oct-2)*12+S.semi%12);centerKey(true)}
+  if(d.first){S[curTP].first=d.first;renderTanpuraSheet();renderRows();save();retune(curTP)}
+  if(d.tone){S[curTP].tone=d.tone;renderTanpuraSheet();renderRows();save();retune(curTP)}
+  if(d.toct!=null){S[curTP].oct=+d.toct;renderTanpuraSheet();renderRows();save();retune(curTP)}
+  if(d.taal&&d.taal!=S.tabla.taal){S.tabla.taal=d.taal;pendingTaal=true;showBeat(-1);renderTaal();save()}
+  if(d.pat){S.manjira.pattern=d.pat;renderRows();save()}
+});
+const hold=(el,dir)=>{let t1,t2;const end=()=>{clearTimeout(t1);clearInterval(t2)};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();setBpm(S.tabla.bpm+dir);t1=setTimeout(()=>{t2=setInterval(()=>setBpm(S.tabla.bpm+dir),70)},400)});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,end));
+  el.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.stopPropagation();setBpm(S.tabla.bpm+dir)}})};
+hold($('bpmUp'),1);hold($('bpmDn'),-1);hold($('kBpmUp'),1);hold($('kBpmDn'),-1);
+let taps=[];$('tap').onclick=()=>{const t=performance.now();if(taps.length&&t-taps[taps.length-1]>2000)taps=[];taps.push(t);if(taps.length>5)taps.shift();
+  if(taps.length>1){const avg=(taps[taps.length-1]-taps[0])/(taps.length-1);setBpm(60000/avg)}};
+
+let opener=null;const TITLES={key:'Your key',tanpura:'Tanpura 1',tanpura2:'Tanpura 2',tabla:'Tabla',manjira:'Manjira'};
+function openSheet(name,from){
+  opener=from||null;$('shT').textContent=TITLES[name];
+  if(name.startsWith('tanpura')){curTP=name;renderTanpuraSheet();name='tanpura'}
+  document.querySelectorAll('.shb section').forEach(s=>s.classList.toggle('cur',s.dataset.s==name));
+  $('sheet').classList.add('on');$('scrim').classList.add('on');setTimeout(()=>$('shX').focus(),50);
+}
+function closeSheet(){$('sheet').classList.remove('on');$('scrim').classList.remove('on');if(opener)opener.focus()}
+$('shX').onclick=closeSheet;$('scrim').onclick=closeSheet;
+let sy=null;$('sheet').addEventListener('touchstart',e=>{sy=e.target.closest('.grab,.shh')?e.touches[0].clientY:null},{passive:true});
+$('sheet').addEventListener('touchend',e=>{if(sy!=null&&e.changedTouches[0].clientY-sy>60)closeSheet();sy=null});
+document.addEventListener('keydown',e=>{
+  if(e.key=='Escape'&&$('sheet').classList.contains('on'))closeSheet();
+  if(e.code=='Space'&&!e.target.closest('button,input')){e.preventDefault();togglePlay()}
+});
+
+renderKey();renderTaal();renderPlay();$('status').textContent='Tap play to begin';
+requestAnimationFrame(frame);
+}
+</script>
+<script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
+
+</body></html>
