@@ -7,77 +7,75 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#f8d8b4">
+<meta name="theme-color" content="#fed7af">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Rozha+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a quiet practice companion; few words, big thumb-sized controls.
-   IDEA: the riyaz room: two tanpuras' strings framing your Sa, a mixer like iTablaPro.
-   PICTURE: a swipeable strip of key plates framed by tanpura strings that shimmer as each one is plucked.
-   COLOUR and TYPE: saffron-peach ground, rosewood ink, marigold accent; Rozha One + Hind.
-   LAYOUT: phone column: key on top, instrument rows, sticky play bar, bottom sheets for detail. */
-:root{color-scheme:light;--bg:#f8d8b4;--card:#fff8ef;--row:#fdeedd;--ink:#3b1c12;--soft:#87563d;--line:#efd3b5;--acc:#c64f17;--accInk:#fff;--plate:#3b1c12;--plateInk:#ffd27f;--plateSub:#e9c69c;--track:#ebcba7;--scrim:rgba(43,16,6,.45)}
-:root[data-theme=dark]{color-scheme:dark;--bg:#1a100b;--card:#2a1911;--row:#23150e;--ink:#f7e6d3;--soft:#c9a284;--line:#3e2a1e;--acc:#f08a37;--accInk:#1a100b;--plate:#0e0805;--plateInk:#ffc56a;--plateSub:#c9a284;--track:#4a3123;--scrim:rgba(0,0,0,.6)}
+   IDEA: a black dock that keeps time (taal, beat position, sam marker, bol strip) under a peach panel of key, tempo and instruments.
+   PICTURE: the key strip on top, the current bol always centred in the dock while the strip glides past.
+   COLOUR and TYPE: black and orange on peach (from the Figma reference); Rozha One for the BPM figure, Hind for the rest.
+   LAYOUT: phone column: key strip, BPM + slider, instrument cards, black dock with play; bottom sheets for detail. */
+:root{color-scheme:light;--bg:#fed7af;--card:#fff8ee;--row:#fee7cf;--ink:#000;--soft:rgba(0,0,0,.62);--line:#f0c08f;--acc:#d64500;--accInk:#fff;--plate:#000;--plateInk:#fff;--plateSub:#fed7af;--track:#f0c08f;--scrim:rgba(0,0,0,.55)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Hind,system-ui,sans-serif;overflow-x:clip}
+body{background:#000;color:var(--ink);font:16px/1.5 Hind,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
-.top{display:flex;align-items:baseline;justify-content:space-between;padding:14px 18px 4px}
-.brand{font:24px/1 'Rozha One',serif;margin:0}
-#status{font-size:13px;color:var(--soft)}
-.key{position:relative;margin:8px 12px 12px;background:transparent;border-radius:26px;padding:16px 14px 12px;overflow:hidden}
-.strings{position:absolute;inset:0;pointer-events:none}
-.strings i{position:absolute;top:0;bottom:0;width:2px;background:var(--line)}
-.strings i:nth-child(1){left:3.5%}.strings i:nth-child(2){left:6.5%}.strings i:nth-child(3){left:9.5%}.strings i:nth-child(4){left:12.5%}.strings i:nth-child(5){right:12.5%}.strings i:nth-child(6){right:9.5%}.strings i:nth-child(7){right:6.5%}.strings i:nth-child(8){right:3.5%}
-.strings i.hit{animation:pluck 1.8s ease-out}
-@keyframes pluck{0%{background:var(--acc);transform:translateX(0)}4%{transform:translateX(2.5px)}8%{transform:translateX(-2.5px)}12%{transform:translateX(2px)}16%{transform:translateX(-2px)}22%{transform:translateX(1.5px)}28%{transform:translateX(-1px)}36%{transform:translateX(.6px)}50%{background:var(--acc);transform:none}100%{background:var(--line)}}
-.klbl{position:relative;text-align:center;font-size:13px;color:var(--soft);margin-bottom:8px}
-.kc{position:relative;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 0;margin:0 -14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);overscroll-behavior-x:contain}
+.app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#000}
+.panel{background:var(--bg);border-radius:0 0 32px 32px;padding:calc(31px + env(safe-area-inset-top)) 0 28px}
+.kc{display:flex;align-items:center;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0;overscroll-behavior-x:contain;cursor:grab;user-select:none;-webkit-user-select:none}
 .kc::-webkit-scrollbar{display:none}
-.kc{cursor:grab;user-select:none;-webkit-user-select:none}.kc.drag{scroll-snap-type:none;cursor:grabbing}.kc.drag .ki{pointer-events:none}
-.kc .pad{flex:none;width:calc(50% - 56px)}
-.ki{flex:none;width:102px;height:96px;scroll-snap-align:center;border-radius:20px;border:1.5px solid var(--line);background:var(--row);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;transition:background .2s,color .2s,transform .2s;transform:scale(.88)}
-.ki b{font:38px/1 'Rozha One',serif;display:flex;align-items:flex-start}
-.ki sup{font:500 14px/1 Hind,sans-serif;margin:4px 0 0 2px}
-.ki .sub{font-size:12px;color:var(--soft)}
-.ki.on{background:var(--plate);color:var(--plateInk);border-color:var(--plate);transform:none}
-.ki.on b{font-size:48px}.ki.on .sub{color:var(--plateSub)}
-.rbtn:active,.rbtn:active,.chip:active{transform:scale(.97)}
-.fine{position:relative;display:flex;align-items:center;gap:8px;margin-top:4px}
-.fine button{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--row);font-size:24px;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.kinfo{position:relative;display:flex;align-items:baseline;justify-content:center;gap:6px;margin-top:12px}
-.kinfo b{font:40px/1 'Rozha One',serif;font-weight:400}
-.kinfo span{font-size:15px;font-weight:500;color:var(--soft)}
-.mix{margin:0 12px;background:var(--card);border-radius:22px;overflow:hidden}
-.row{display:grid;grid-template-columns:108px minmax(0,1fr) 52px;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line);min-height:76px}
-.row.m{border-top:0;background:var(--row)}
+.kc.drag{scroll-snap-type:none;cursor:grabbing}.kc.drag .ki{pointer-events:none}
+.kc .pad{flex:none;width:calc(50% - 32px)}
+.ki{flex:none;width:48px;height:48px;scroll-snap-align:center;border-radius:12px;border:0;background:rgba(255,255,255,.4);color:var(--ink);padding:0;display:grid;place-items:center;font:600 14px/1 Hind,sans-serif}
+.ki b{font:inherit;display:flex;align-items:flex-start}
+.ki sup{font:500 9px/1 Hind,sans-serif;margin:0 0 0 1px;opacity:.7}
+.ki.on{width:64px;height:56px;background:#000;color:#fff;font:700 20px/1 Hind,sans-serif}
+.ki.on sup{font-size:11px;opacity:.8}
+.rbtn:active,.chip:active{transform:scale(.97)}
+.kinfo{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:16px}
+.kinfo b{font:400 34px/1 'Rozha One',serif}
+.kinfo span{font:600 12px/1 Hind,sans-serif}
+.fine{display:flex;align-items:center;gap:12px;padding:0 12px;margin-top:6px}
+.fine button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:#ffeddb;font-size:24px;line-height:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.cards{display:flex;flex-direction:column;gap:12px;padding:30px 12px 0}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr) 43px;align-items:center;gap:16px;padding:0 12px;min-height:53px;border-radius:8px;background:var(--card)}
+.row.off{background:var(--row)}
 .nm{background:none;border:0;text-align:left;padding:6px 0}
-.nm b{display:flex;align-items:center;gap:2px;font-weight:600;font-size:17px;line-height:1.2}
-.nm small{display:block;color:var(--soft);font-size:13px;line-height:1.25;margin-top:2px}
-.row.off .nm,.row.off input{opacity:.45}
-.hint{text-align:center;font-size:13px;color:var(--soft);margin:10px 16px 16px}
-.hint a{color:inherit}
+.nm b{display:flex;align-items:center;gap:2px;font-weight:700;font-size:14px;line-height:1.2}
+.nm small{display:block;font-size:12px;line-height:1.25;margin-top:2px}
+.row.off .nm,.row.off input{opacity:.5}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;--p:50%}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--acc) var(--p),var(--track) var(--p))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.3)}
 input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--track)}
 input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--acc)}
 input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.3)}
-.sw{width:52px;height:32px;border-radius:16px;border:0;padding:0;background:var(--track);position:relative;transition:background .2s}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s}
+.row input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px}
+.row input[type=range]::-webkit-slider-thumb{width:18px;height:18px;margin-top:-7px;border:1px solid var(--acc);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.row input[type=range]::-moz-range-track,.row input[type=range]::-moz-range-progress{height:4px;border-radius:2px}
+.row input[type=range]::-moz-range-thumb{width:18px;height:18px;border:1px solid var(--acc)}
+#bpm2{flex:1}
+#bpm2::-webkit-slider-runnable-track{height:1.5px;border-radius:1px;background:#000}
+#bpm2::-webkit-slider-thumb{width:18px;height:18px;margin-top:-8px;background:var(--acc);border:0;box-shadow:none}
+#bpm2::-moz-range-track,#bpm2::-moz-range-progress{height:1.5px;background:#000}
+#bpm2::-moz-range-thumb{width:18px;height:18px;background:var(--acc);border:0;box-shadow:none}
+.sw{width:43px;height:23px;border-radius:12px;border:0;padding:0;background:rgba(214,69,0,.6);position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform .2s}
 .sw[aria-checked=true]{background:var(--acc)}.sw[aria-checked=true]::after{transform:translateX(20px)}
-.bar{position:sticky;bottom:0;margin-top:auto;background:var(--card);border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:2}
-.sum{flex:1;background:none;border:0;text-align:left;padding:2px 0}
-.sum b{font-weight:600;font-size:16px}
-.sum span{color:var(--soft);font-size:14px}
-.dots{display:flex;gap:7px;margin-top:8px}
-.dots div{display:flex;gap:3px}
-.dots i{width:100%;height:8px;border-radius:4px;background:var(--track)}
-.dots i.v{background:var(--soft)}
-.dots i.cur{background:var(--acc);transform:scaleY(1.4)}
-.play{width:64px;height:64px;flex:none;border-radius:50%;border:0;background:var(--acc);color:var(--accInk);display:grid;place-items:center}
+.dock{position:sticky;bottom:0;margin-top:auto;background:#000;color:#fff;padding:14px 21px calc(24px + env(safe-area-inset-bottom));z-index:2;display:flex;flex-direction:column;gap:12px}
+.dh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 8px}
+.taalb{justify-self:start;background:none;border:0;padding:0;min-height:44px;font:700 16px/1.2 Hind,sans-serif;color:#fff}
+#bPos{justify-self:center;min-width:3ch;text-align:center;font:700 16px/1 Hind,sans-serif;color:var(--bg)}
+.xm{justify-self:end;font:700 16px/1 Hind,sans-serif;color:#fff;opacity:.3;transition:opacity .12s}
+.xm.on{opacity:1}
+.bols{overflow:hidden;margin:0 -21px}
+.btrack{display:flex;gap:2px;width:max-content;will-change:transform}
+.bol{flex:none;padding:5px 9px;border-radius:6px;background:rgba(254,215,175,.2);font:500 12px/1.3 Hind,sans-serif;color:#fff;white-space:nowrap}
+.bol.vs{margin-left:6px}
+.bol.cur{background:rgba(255,248,238,.4);font-weight:700}
+.play{width:100%;height:48px;flex:none;border-radius:14px;border:0;background:var(--acc);color:#fff8ee;display:grid;place-items:center}
 .play[aria-busy=true]{opacity:.6}
 #scrim{position:fixed;inset:0;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .25s;z-index:5}
 #scrim.on{opacity:1;pointer-events:auto}
@@ -108,37 +106,30 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .vib span.cur{background:var(--acc);color:var(--accInk)}
 .note{font-size:14px;color:var(--soft);margin:8px 0 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (max-width:360px){.row{grid-template-columns:92px minmax(0,1fr) 52px;gap:8px}}
-@media (prefers-reduced-motion:reduce){.strings i.hit{animation:glow 1.5s}@keyframes glow{0%,50%{background:var(--acc)}100%{background:var(--line)}}#sheet,#scrim{transition:none}}
+@media (prefers-reduced-motion:reduce){#sheet,#scrim,.btrack{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="top"><h1 class="brand">Riyaz Saathi</h1><span id="status" aria-live="polite">Tap play to begin</span></header>
-
-  <section class="key" aria-label="Your key">
-    <div class="strings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="klbl">Sa · your key</div>
+  <span id="status" class="sr" aria-live="polite"></span>
+  <main class="panel">
     <div class="kc" id="kc" role="listbox" aria-label="Key, swipe to change" tabindex="0"></div>
     <div class="kinfo" aria-live="polite"><b id="kBpm">120</b> <span>BPM</span></div>
     <div class="fine">
       <button id="kBpmDn" aria-label="Slower">−</button>
-      <input type="range" id="bpm2" min="20" max="500" step="1" aria-label="Tempo in BPM">
+      <input type="range" id="bpm2" min="10" max="500" step="1" aria-label="Tempo in BPM">
       <button id="kBpmUp" aria-label="Faster">+</button>
     </div>
-  </section>
-
-  <section class="mix" aria-label="Instruments">
-    <div class="row m"><div class="nm"><b>Master</b></div><input type="range" id="vol-master" min="0" max="100" aria-label="Master volume"><span></span></div>
-    <div class="row" data-i="tanpura"><button class="nm" data-open="tanpura"><b>Tanpura 1<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></b><small id="sum-tanpura"></small></button><input type="range" id="vol-tanpura" min="0" max="100" aria-label="Tanpura 1 volume"><button class="sw" role="switch" id="sw-tanpura" aria-label="Tanpura 1 on"></button></div>
-    <div class="row" data-i="tanpura2"><button class="nm" data-open="tanpura2"><b>Tanpura 2<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></b><small id="sum-tanpura2"></small></button><input type="range" id="vol-tanpura2" min="0" max="100" aria-label="Tanpura 2 volume"><button class="sw" role="switch" id="sw-tanpura2" aria-label="Tanpura 2 on"></button></div>
-    <div class="row" data-i="tabla"><button class="nm" data-open="tabla"><b>Tabla<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></b><small id="sum-tabla"></small></button><input type="range" id="vol-tabla" min="0" max="100" aria-label="Tabla volume"><button class="sw" role="switch" id="sw-tabla" aria-label="Tabla on"></button></div>
-    <div class="row" data-i="manjira"><button class="nm" data-open="manjira"><b>Manjira<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></b><small id="sum-manjira"></small></button><input type="range" id="vol-manjira" min="0" max="100" aria-label="Manjira volume"><button class="sw" role="switch" id="sw-manjira" aria-label="Manjira on"></button></div>
-  </section>
-  <p class="hint">Tap an instrument's name for more settings. Space bar plays and stops.<br>Tabla recordings from <a href="https://github.com/oormicreations/naad" target="_blank" rel="noopener">Naad</a> by Oormi Creations, MIT License.</p>
-
-  <footer class="bar">
-    <button class="sum" data-open="tabla"><b id="bTaal">Teentaal</b> <span id="bBpm">· 120 BPM</span><div class="dots" id="dots" aria-hidden="true"></div></button>
+    <section class="cards" aria-label="Instruments">
+    <div class="row" data-i="tabla"><button class="nm" data-open="tabla"><b>Tabla<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></b><small id="sum-tabla"></small></button><input type="range" id="vol-tabla" min="0" max="100" aria-label="Tabla volume"><button class="sw" role="switch" id="sw-tabla" aria-label="Tabla on"></button></div>
+    <div class="row" data-i="tanpura"><button class="nm" data-open="tanpura"><b>Tanpura 1<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></b><small id="sum-tanpura"></small></button><input type="range" id="vol-tanpura" min="0" max="100" aria-label="Tanpura 1 volume"><button class="sw" role="switch" id="sw-tanpura" aria-label="Tanpura 1 on"></button></div>
+    <div class="row" data-i="tanpura2"><button class="nm" data-open="tanpura2"><b>Tanpura 2<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></b><small id="sum-tanpura2"></small></button><input type="range" id="vol-tanpura2" min="0" max="100" aria-label="Tanpura 2 volume"><button class="sw" role="switch" id="sw-tanpura2" aria-label="Tanpura 2 on"></button></div>
+    <div class="row" data-i="manjira"><button class="nm" data-open="manjira"><b>Manjira<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></b><small id="sum-manjira"></small></button><input type="range" id="vol-manjira" min="0" max="100" aria-label="Manjira volume"><button class="sw" role="switch" id="sw-manjira" aria-label="Manjira on"></button></div>
+    </section>
+  </main>
+  <footer class="dock">
+    <div class="dh"><button class="taalb" id="bTaal" data-open="tabla">Teentaal</button><b id="bPos" aria-label="Beat position">1</b><span class="xm on" id="bX" title="Sam (beat 1)">X</span></div>
+    <div class="bols" id="bols" aria-hidden="true"><div class="btrack" id="btrack"></div></div>
     <button class="play" id="play" aria-label="Play"><svg id="pIcon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button>
   </footer>
 </div>
@@ -168,9 +159,10 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
       <div class="lbl">Taal</div><div class="chips" id="taalChips"></div>
       <div class="lbl">Tempo</div>
       <div class="tempo"><button class="rbtn" id="bpmDn" aria-label="Slower">−</button><div class="big"><b id="bpmV">120</b><span id="laya">BPM · Madhya</span></div><button class="rbtn" id="bpmUp" aria-label="Faster">+</button></div>
-      <input type="range" id="bpm" min="20" max="500" step="1" aria-label="Tempo in BPM">
+      <input type="range" id="bpm" min="10" max="500" step="1" aria-label="Tempo in BPM">
       <button class="wide" id="tap">Tap tempo</button>
       <div class="lbl">Theka</div><div id="theka"></div>
+      <p class="note">Tabla recordings from <a href="https://github.com/oormicreations/naad" target="_blank" rel="noopener" style="color:inherit">Naad</a> by Oormi Creations, MIT License.</p>
     </section>
     <section data-s="manjira">
       <div class="lbl">Pattern</div><div class="chips" id="patChips"></div>
@@ -228,6 +220,7 @@ function tanpuraString(f0,seed,sr,dur,J,P){
 }
 {
 const NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const sh=x=>x.replace('#','♯');
 const HARM=['White 1','Black 1','White 2','Black 2','White 3','White 4','Black 3','White 5','Black 4','White 6','Black 5','White 7'];
 const FIRST={pa:{n:'Pa',r:.75},ma:{n:'Ma',r:2/3},ni:{n:'Ni',r:15/16}};
 const PATS={chingchak:'Ching–chak',every:'Every beat',tali:'Claps only'};
@@ -251,7 +244,7 @@ const TONES={recorded:{n:'Recorded',d:'your tanpura'},string:{n:'Jawari',d:'synt
 const TP=['tanpura','tanpura2'],INST=['tanpura','tanpura2','tabla','manjira'];
 TP.forEach(k=>{if(!FIRST[S[k].first])S[k].first='pa';if(![-1,0,1].includes(S[k].oct))S[k].oct=0;if(!TONES[S[k].tone]||!(S.v>=2))S[k].tone='recorded'});S.v=2;
 if(!PATS[S.manjira.pattern])S.manjira.pattern='chingchak';
-S.semi=Math.max(0,Math.min(35,S.semi|0));delete S.lab;S.cents=0;
+S.semi=Math.max(0,Math.min(35,S.semi|0));delete S.lab;S.cents=0;S.master=80;S.tabla.bpm=Math.max(10,Math.min(500,S.tabla.bpm|0||120));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.getElementById(s);
 const taal=()=>TAALS.find(t=>t.id==S.tabla.taal);
@@ -455,8 +448,8 @@ function renderPlay(){
 function renderKey(){
   const n=S.semi%12,o=2+Math.floor(S.semi/12),hz=saFreq()*cr();
   markKey();
-  $('noteChips').innerHTML=NOTES.map((x,i)=>`<button class="chip" data-note="${i}" aria-pressed="${i==n}">${x}<small>${HARM[i]}</small></button>`).join('');
-  $('octChips').innerHTML=[2,3,4].map(x=>`<button class="chip" data-oct="${x}" aria-pressed="${x==o}">Octave ${x}<small>${NOTES[n]}${x} · ${(65.4064*Math.pow(2,(x-2)+n/12)).toFixed(0)} Hz</small></button>`).join('');
+  $('noteChips').innerHTML=NOTES.map((x,i)=>`<button class="chip" data-note="${i}" aria-pressed="${i==n}">${sh(x)}<small>${HARM[i]}</small></button>`).join('');
+  $('octChips').innerHTML=[2,3,4].map(x=>`<button class="chip" data-oct="${x}" aria-pressed="${x==o}">Octave ${x}<small>${sh(NOTES[n])}${x} · ${(65.4064*Math.pow(2,(x-2)+n/12)).toFixed(0)} Hz</small></button>`).join('');
   renderTanpuraSheet();
 }
 const spdName=g=>g>1.6?'slow':g<1?'fast':'medium';
@@ -465,23 +458,23 @@ function renderTanpuraSheet(){
   const T=S[curTP],f=T.first,n=S.semi%12;
   $('firstChips').innerHTML=Object.entries(FIRST).map(([k,v])=>`<button class="chip" data-first="${k}" aria-pressed="${k==f}">${v.n}<small>${k=='pa'?'most raags':k=='ma'?'no Pa in raag':'Ni-heavy raags'}</small></button>`).join('');
   $('toneChips').innerHTML=Object.entries(TONES).map(([k,v])=>`<button class="chip" data-tone="${k}" aria-pressed="${k==T.tone}">${v.n}<small>${v.d}</small></button>`).join('');
-  $('tOctChips').innerHTML=[-1,0,1].map(o=>`<button class="chip" data-toct="${o}" aria-pressed="${o==T.oct}">${OCTN[o]}<small>Sa ${NOTES[n]}${2+Math.floor(S.semi/12)+o}</small></button>`).join('');
+  $('tOctChips').innerHTML=[-1,0,1].map(o=>`<button class="chip" data-toct="${o}" aria-pressed="${o==T.oct}">${OCTN[o]}<small>Sa ${sh(NOTES[n])}${2+Math.floor(S.semi/12)+o}</small></button>`).join('');
   const rec=T.tone=='recorded';$('recNote').hidden=!rec;$('synthOpts').hidden=rec;
-  $('tStrings').textContent='Strings: '+FIRST[f].n+' (low) · Sa · Sa · Sa (low octave), tuned to '+NOTES[n]+'.';
+  $('tStrings').textContent='Strings: '+FIRST[f].n+' (low) · Sa · Sa · Sa (low octave), tuned to '+sh(NOTES[n])+'.';
   $('spd').value=Math.round((2.2-T.gap)/1.5*100);setP($('spd'));$('spdLbl').textContent='· '+spdName(T.gap);
 }
 const laya=b=>b<60?'Vilambit':b<=160?'Madhya':'Drut';
-let dotEls=[],thekaEls=[];
+let thekaEls=[];
 function renderTaal(){
   const T=taal(),b=S.tabla.bpm;
   $('taalChips').innerHTML=TAALS.map(t=>`<button class="chip" data-taal="${t.id}" aria-pressed="${t.id==T.id}">${t.name}<small>${t.beats} beats</small></button>`).join('');
   $('bpmV').textContent=b;$('laya').textContent='BPM · '+laya(b);$('bpm').value=b;setP($('bpm'));$('bpm2').value=b;setP($('bpm2'));$('kBpm').textContent=b;
-  $('bTaal').textContent=T.name;$('bBpm').textContent='· '+b+' BPM';
+  $('bTaal').textContent=T.name;
   let i=0;
-  $('dots').innerHTML=T.div.map(n=>{let h=`<div style="flex:${n}">`;for(let j=0;j<n;j++,i++)h+=`<i class="${j?'':'v'}" data-b="${i}"></i>`;return h+'</div>'}).join('');
   i=0;
   $('theka').innerHTML=T.div.map((n,v)=>{let h=`<div class="vib"><em>${T.marks[v]}</em>`;for(let j=0;j<n;j++,i++)h+=`<span data-b="${i}">${T.theka[i].split(' ').join('')}</span>`;return h+'</div>'}).join('');
-  dotEls=[...$('dots').querySelectorAll('i')];thekaEls=[...$('theka').querySelectorAll('span')];
+  thekaEls=[...$('theka').querySelectorAll('span')];
+  buildBols();
   renderRows();
 }
 function renderRows(){
@@ -491,15 +484,35 @@ function renderRows(){
   $('sum-manjira').textContent=PATS[S.manjira.pattern];
   $('patChips').innerHTML=Object.entries(PATS).map(([k,v])=>`<button class="chip" data-pat="${k}" aria-pressed="${k==S.manjira.pattern}">${v}</button>`).join('');
   for(const k of INST){$('sw-'+k).setAttribute('aria-checked',S[k].on);document.querySelector(`.row[data-i=${k}]`).classList.toggle('off',!S[k].on);const r=$('vol-'+k);r.value=S[k].vol;setP(r)}
-  $('vol-master').value=S.master;setP($('vol-master'));
 }
-let curB=-1;
+let curB=-1,pillEls=[],snapT=0,curIdx=0;
+const beatDur=()=>Math.min(.12,60/S.tabla.bpm*.4);
+function buildBols(){
+  const T=taal(),tr=$('btrack');if(tr.dataset.t===T.id)return;tr.dataset.t=T.id;
+  let h='';for(let c=0;c<3;c++)for(let i=0;i<T.beats;i++)h+=`<span class="bol${T.markAt[i]!=null?' vs':''}">${T.theka[i].split(' ').join('')}</span>`;
+  tr.innerHTML=h;pillEls=[...tr.children];curB=-1;clearTimeout(snapT);snapT=0;showBeat(-1);
+}
+/* the lit bol is always centred: the strip holds three copies of the cycle and slides under the middle */
+function centerOn(idx,anim){
+  const el=pillEls[idx];if(!el)return;curIdx=idx;const tr=$('btrack'),W=$('bols').clientWidth;
+  tr.style.transition=anim?`transform ${beatDur().toFixed(2)}s ease-out`:'none';
+  tr.style.transform=`translateX(${(W/2-(el.offsetLeft+el.offsetWidth/2)).toFixed(1)}px)`;
+  if(!anim)void tr.offsetWidth;
+}
+function lit(idx){pillEls.forEach(e=>e.classList.remove('cur'));if(pillEls[idx])pillEls[idx].classList.add('cur')}
 function showBeat(i){
-  if(curB>=0){dotEls[curB]&&dotEls[curB].classList.remove('cur');thekaEls[curB]&&thekaEls[curB].classList.remove('cur')}
-  curB=i;if(i>=0){dotEls[i]&&dotEls[i].classList.add('cur');thekaEls[i]&&thekaEls[i].classList.add('cur')}
+  const T=taal(),n=T.beats,idle=i<0,prev=curB;
+  if(snapT){clearTimeout(snapT);snapT=0;if(curIdx>=2*n)centerOn(n,false)}
+  curB=idle?-1:i;
+  thekaEls.forEach(e=>e.classList.remove('cur'));if(!idle&&thekaEls[i])thekaEls[i].classList.add('cur');
+  $('bPos').textContent=idle?1:i+1;$('bX').classList.toggle('on',idle||i==0);
+  if(idle){centerOn(n,false);lit(n);return}
+  if(i==0&&prev>0){centerOn(2*n,true);lit(2*n);snapT=setTimeout(()=>{snapT=0;centerOn(n,false);lit(n)},beatDur()*1000+40)}
+  else{centerOn(n+i,prev>=0);lit(n+i)}
 }
+new ResizeObserver(()=>{if(pillEls.length)centerOn(curIdx,false)}).observe($('bols'));
 const strEls=[...document.querySelectorAll('.strings i')];
-function hit(k){const e=strEls[k];e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')}
+function hit(k){const e=strEls[k];if(!e)return;e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')}
 function frame(){
   if(ctx&&playing){const now=ctx.currentTime;let c=null;
     while(bq.length&&bq[0].t<=now)c=bq.shift();if(c&&c.id==S.tabla.taal)showBeat(c.i);
@@ -508,13 +521,13 @@ function frame(){
 }
 
 function setSemi(v){v=Math.max(0,Math.min(35,v));if(v==S.semi)return;S.semi=v;renderKey();save();retune('all')}
-function setBpm(v){S.tabla.bpm=Math.max(20,Math.min(500,Math.round(v)));renderTaal();save()}
+function setBpm(v){S.tabla.bpm=Math.max(10,Math.min(500,Math.round(v)));renderTaal();save()}
 
 const kc=$('kc');
-kc.innerHTML='<div class="pad"></div>'+Array.from({length:36},(_,i)=>`<button class="ki" role="option" data-semi="${i}" tabindex="-1" aria-label="${NOTES[i%12]}${2+Math.floor(i/12)}, ${HARM[i%12]}"><b>${NOTES[i%12]}<sup>${2+Math.floor(i/12)}</sup></b><span class="sub">${HARM[i%12]}</span></button>`).join('')+'<div class="pad"></div>';
+kc.innerHTML='<div class="pad"></div>'+Array.from({length:36},(_,i)=>`<button class="ki" role="option" data-semi="${i}" tabindex="-1" aria-label="${NOTES[i%12]}${2+Math.floor(i/12)}, ${HARM[i%12]}"><b>${sh(NOTES[i%12])}<sup>${2+Math.floor(i/12)}</sup></b></button>`).join('')+'<div class="pad"></div>';
 const kis=[...kc.querySelectorAll('.ki')];
 function centerKey(smooth){const el=kis[S.semi];kc.scrollTo({left:el.offsetLeft-(kc.clientWidth-el.offsetWidth)/2,behavior:smooth?'smooth':'auto'})}
-function markKey(){kis.forEach((e,i)=>{e.classList.toggle('on',i==S.semi);e.setAttribute('aria-selected',i==S.semi)});kc.setAttribute('aria-activedescendant','')}
+function markKey(){kis.forEach((e,i)=>{e.classList.toggle('on',i==S.semi);e.setAttribute('aria-selected',i==S.semi)});kc.setAttribute('aria-activedescendant','');if(!drag)centerKey(false)}
 let kst;kc.addEventListener('scroll',()=>{clearTimeout(kst);kst=setTimeout(()=>{const c=kc.scrollLeft+kc.clientWidth/2;let best=0,bd=1e9;kis.forEach((e,i)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;best=i}});if(best!==S.semi)setSemi(best)},140)},{passive:true});
 let drag=null,noClick=false;
 const nearestKey=extra=>{const c=kc.scrollLeft+kc.clientWidth/2+(extra||0);let best=0,bd=1e9;kis.forEach((e,i)=>{const d=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(d<bd){bd=d;best=i}});return best};
@@ -532,7 +545,6 @@ kc.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.
 new ResizeObserver(()=>centerKey(false)).observe(kc);
 $('bpm2').oninput=e=>setBpm(+e.target.value);
 $('play').onclick=togglePlay;
-$('vol-master').oninput=e=>{S.master=+e.target.value;setP(e.target);applyGains();save()};
 for(const k of INST){
   $('vol-'+k).oninput=e=>{S[k].vol=+e.target.value;setP(e.target);applyGains();save()};
   $('sw-'+k).onclick=()=>{S[k].on=!S[k].on;renderRows();applyGains();save()};
