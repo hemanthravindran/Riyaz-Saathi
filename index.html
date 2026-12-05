@@ -505,7 +505,7 @@ function showBeat(i){
   if(snapT){clearTimeout(snapT);snapT=0;if(curIdx>=2*n)centerOn(n,false)}
   curB=idle?-1:i;
   thekaEls.forEach(e=>e.classList.remove('cur'));if(!idle&&thekaEls[i])thekaEls[i].classList.add('cur');
-  $('bPos').textContent=idle?1:i+1;$('bX').classList.toggle('on',idle||i==0);
+  $('bPos').textContent=idle?1:i+1;{const k=idle?0:i,m=T.marks[T.vibOf[k]],bx=$('bX');bx.textContent=m;bx.title=m=='X'?'Sam':m=='0'?'Khali':'Tali '+m;bx.classList.toggle('on',idle||T.markAt[k]!=null)}
   if(idle){centerOn(n,false);lit(n);return}
   if(i==0&&prev>0){centerOn(2*n,true);lit(2*n);snapT=setTimeout(()=>{snapT=0;centerOn(n,false);lit(n)},beatDur()*1000+40)}
   else{centerOn(n+i,prev>=0);lit(n+i)}
