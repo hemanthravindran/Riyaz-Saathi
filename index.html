@@ -52,15 +52,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--track)}
 input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--acc)}
 input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.3)}
-.row input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px}
-.row input[type=range]::-webkit-slider-thumb{width:18px;height:18px;margin-top:-7px;border:1px solid var(--acc);box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.row input[type=range]::-moz-range-track,.row input[type=range]::-moz-range-progress{height:4px;border-radius:2px}
-.row input[type=range]::-moz-range-thumb{width:18px;height:18px;border:1px solid var(--acc)}
+#bpm2::-webkit-slider-runnable-track,.row input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px}
+#bpm2::-webkit-slider-thumb,.row input[type=range]::-webkit-slider-thumb{width:18px;height:18px;margin-top:-7px;border:1px solid var(--acc);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+#bpm2::-moz-range-track,.row input[type=range]::-moz-range-track,#bpm2::-moz-range-progress,.row input[type=range]::-moz-range-progress{height:4px;border-radius:2px}
+#bpm2::-moz-range-thumb,.row input[type=range]::-moz-range-thumb{width:18px;height:18px;border:1px solid var(--acc)}
 #bpm2{flex:1}
-#bpm2::-webkit-slider-runnable-track{height:1.5px;border-radius:1px;background:#000}
-#bpm2::-webkit-slider-thumb{width:18px;height:18px;margin-top:-8px;background:var(--acc);border:0;box-shadow:none}
-#bpm2::-moz-range-track,#bpm2::-moz-range-progress{height:1.5px;background:#000}
-#bpm2::-moz-range-thumb{width:18px;height:18px;background:var(--acc);border:0;box-shadow:none}
 .sw{width:38px;height:21px;border-radius:11px;border:0;padding:0;background:rgba(214,69,0,.6);position:relative;transition:background .2s}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform .2s}
 .sw[aria-checked=true]{background:var(--acc)}.sw[aria-checked=true]::after{transform:translateX(17px)}
