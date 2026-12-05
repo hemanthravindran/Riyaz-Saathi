@@ -22,8 +22,8 @@ html,body{margin:0}
 body{background:#000;color:var(--ink);font:16px/1.5 Hind,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#000}
-.panel{background:var(--bg);border-radius:0 0 32px 32px;padding:calc(31px + env(safe-area-inset-top)) 0 28px}
+.app{max-width:480px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#000}
+.panel{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:0 0 32px 32px;padding:calc(31px + env(safe-area-inset-top)) 0 28px}
 .kc{--g:10px;--kw:calc((100% - 4*var(--g))/3.5);display:flex;align-items:center;gap:var(--g);margin:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0;overscroll-behavior-x:contain;cursor:grab;user-select:none;-webkit-user-select:none}
 .kc::-webkit-scrollbar{display:none}
 .kc.drag{scroll-snap-type:none;cursor:grabbing}.kc.drag .ki{pointer-events:none}
@@ -64,7 +64,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .sw{width:43px;height:23px;border-radius:12px;border:0;padding:0;background:rgba(214,69,0,.6);position:relative;transition:background .2s}
 .sw::after{content:"";position:absolute;top:4px;left:4px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform .2s}
 .sw[aria-checked=true]{background:var(--acc)}.sw[aria-checked=true]::after{transform:translateX(20px)}
-.dock{position:sticky;bottom:0;margin-top:auto;background:#000;color:#fff;padding:14px 21px calc(16px + env(safe-area-inset-bottom));z-index:2;display:flex;flex-direction:column;gap:12px}
+.dock{flex:none;margin-top:auto;background:#000;color:#fff;padding:14px 21px calc(16px + env(safe-area-inset-bottom));z-index:2;display:flex;flex-direction:column;gap:12px}
 .dh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 8px}
 .taalb{justify-self:start;background:none;border:0;padding:0;min-height:44px;font:700 16px/1.2 Hind,sans-serif;color:#fff}
 #bPos{justify-self:center;min-width:3ch;text-align:center;font:700 16px/1 Hind,sans-serif;color:var(--bg)}
